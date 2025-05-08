@@ -38,6 +38,7 @@ public abstract class Person extends User {
      * Abstract method to be implemented by subclasses to display the profile details of the person.
      * This enforces that each subclass provides its own version of viewing a profile.
      */
+    @Override
     public abstract void viewProfile();
 
     @Override

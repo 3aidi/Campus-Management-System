@@ -11,9 +11,9 @@ public class StudentMenu extends AdminMenu {
     private Student student;
 
     // Method to start the student menu and handle user choices
-    @Override
-    public void start() {
-        student = selectStudent();
+    
+    public void start( Student s) {
+        student = s;
         if (student == null) {
             System.out.println("Cannot proceed without selecting a student.");
             return;
@@ -21,7 +21,7 @@ public class StudentMenu extends AdminMenu {
         while (true) {
             String border = "=".repeat(20);
             System.out.println(border);
-            System.out.println("  STUDENT MENU");
+            System.out.println("  HI " + s.getName() );
             System.out.println(border);
             System.out.println("1. View Your Enrolled Courses");
             System.out.println("2. View Course Details");

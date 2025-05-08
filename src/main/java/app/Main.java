@@ -4,7 +4,6 @@ import UI.AdminMenu;
 import utils.InputHandler;
 import UI.InstructorMenu;
 import UI.StudentMenu;
-import services.AuthenticationService;
 
 public class Main {
     public static void main(String[] args) {
@@ -25,29 +24,39 @@ public class Main {
             int choice = InputHandler.getIntInput("Enter your choice: ");
             
             switch (choice) {
-                case 1 -> {
-                    // Login process
+                case 1 : {
                     String email = InputHandler.getEmailInput("Email: ");
                     String password = InputHandler.getStringInput("Password: ");
                     
-                    if (AuthenticationService.login(email, password)) {
-                        String role = AuthenticationService.getCurrentUserRole();
-                        System.out.println("Welcome! You are logged in as: " + role);
-                        
-                        switch (role) {
-                            case "ADMIN" -> adminMenu.start();
-                            case "INSTRUCTOR" -> instructorMenu.start();
-                            case "STUDENT" -> studentMenu.start();
-                        }
+                    if (AdminMenu.getStudentsMap().containsKey(email)) {
+                            if (AdminMenu.getStudentsMap().get(email).getPassword().equals(password)) {
+                                studentMenu.start(AdminMenu.getStudentsMap().get(email));
+                            } else {
+                                System.out.println("Incorrect password. Try again!");
+                            }
+                    } else if (AdminMenu.getInstructorsMap().containsKey(email)) {
+                            if (AdminMenu.getInstructorsMap().get(email).getPassword().equals(password)) {
+                                instructorMenu.start(AdminMenu.getInstructorsMap().get(email));
+                            } else {
+                                System.out.println("Incorrect password. Try again!");
+                            }
+                    } else if (AdminMenu.getAdminsMap().containsKey(email)) {
+                            if (AdminMenu.getAdminsMap().get(email).equals(password)) {
+                                adminMenu.start();
+                            } else {
+                                System.out.println("Incorrect password. Try again!");
+                            }
                     } else {
-                        System.out.println("Wrong email or password. Try again!");
+                        System.out.println("Email not found. Try again!");
                     }
+                    break;
                 }
-                case 2 -> {
+                
+                case 2 : {
                     System.out.println("Exiting...");
                     return;
                 }
-                default -> System.out.println("Invalid choice. Please try again.");
+                default : System.out.println("Invalid choice. Please try again.");
             }
         }
     }

@@ -4,7 +4,7 @@ import entities.people.Instructor;
 import entities.people.Student;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
+import java.util.Map;
 
 public class InputValidator {
 
@@ -61,18 +61,33 @@ public class InputValidator {
     }
 
     // Validates if the email has a correct format
-    public static boolean isValidEmail(String email) {
-        if (email == null || email.trim().isEmpty()) {
-            System.out.println("Invalid email: Cannot be null or empty.");
-            return false;
-        }
-        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-        if (!email.matches(emailRegex)) {
-            System.out.println("Invalid email format. Example: user@example.com");
-            return false;
-        }
-        return true;
+    public static <T> boolean isValidEmail(String email, Map<String, T> usersMap) {
+    
+    String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+    if (!email.matches(emailRegex)) {
+        System.out.println("Invalid email format. Example: user@example.com");
+        return false;
     }
+
+    if (usersMap.containsKey(email)) {
+        System.out.println("This email is already registered. Please use a different email.");
+        return false;
+    }
+
+    return true;
+}
+    // Validates if the email has a correct format
+    public static boolean isValidEmail(String email) {
+    
+    String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+    if (!email.matches(emailRegex)) {
+        System.out.println("Invalid email format. Example: user@example.com");
+        return false;
+    }
+
+    return true;
+}
+
 
     // Validates if the student level is between 1 and 7
     public static boolean isValidStudentLevel(int level) {
@@ -146,27 +161,18 @@ public class InputValidator {
         }
 
 
-    // Checks if a student ID already exists in the list of students
-    public static boolean isDuplicateStudentID(String id, ArrayList<Student> students) {
-        for (Student s : students) {
-            if (s.getId().equals(id)) {
-                System.out.println("A student with this ID already exists. Please enter a different ID.");
-                return true;
-            }
+    // Checks if a student or instructor ID already exists in the list of students
+  public static <T> boolean isDuplicateID(String id, Map<String, T> usersMap) {
+    for (T user : usersMap.values()) {
+        if (user instanceof Student student && student.getId().equals(id)) {
+            System.out.println("A student with this ID already exists. Please enter a different ID.");
+            return true;
+        } else if (user instanceof Instructor instructor && instructor.getId().equals(id)) {
+            System.out.println("An instructor with this ID already exists. Please enter a different ID.");
+            return true;
         }
-        
-        return false;
     }
+    return false;
+}
 
-    // Checks if an instructor ID already exists in the list of instructors
-    public static boolean isDuplicateInstructorID(String id, ArrayList<Instructor> Instructors) {
-        for (Instructor s : Instructors) {
-            if (s.getId().equals(id)) {
-                System.out.println("An instructor with this ID already exists. Please enter a different ID.");
-                return true;
-            }
-        }
-        
-        return false;
-    }
 }

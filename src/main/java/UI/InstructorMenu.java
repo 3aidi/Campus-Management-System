@@ -12,9 +12,8 @@ public class InstructorMenu extends AdminMenu {
     private Instructor inst;
 
     // Method to start the instructor menu and handle user choices
-    @Override
-    public void start() {
-        inst = selectInstructor();
+    public void start( Instructor instructor) {
+        inst = instructor;
         if (inst == null) {
             System.out.println("Cannot proceed without selecting an Instructor.");
             return;
@@ -22,7 +21,7 @@ public class InstructorMenu extends AdminMenu {
         while (true) {
             String border = "=".repeat(20);
             System.out.println(border);
-            System.out.println("  INSTRUCTOR MENU");
+            System.out.println("  HI " + inst.getName());
             System.out.println(border);
             
             // Display menu options
@@ -67,8 +66,8 @@ public class InstructorMenu extends AdminMenu {
     // Method to enroll a student in a course
     @Override
     protected void enrollStudent() {
-        Student student = selectStudent();
         Course course = selectCourse(inst);
+        Student student = selectStudent(course);      
         CourseService.enrolStudent(course, student);   // Enroll student in the selected course
         System.out.println("Enrolled " + student.getName() + " in " + course.getCourseCode());
     }

@@ -102,18 +102,14 @@ public final class CourseService {
      
     // Submit the assignment for student
     public static void submitAssignment(Course course, Student student, Assignment assignment, String urlSubmission) {
-      if (course == null || student == null || assignment == null || urlSubmission == null || urlSubmission.trim().isEmpty()) {
-          System.out.println("Invalid input: course, student, assignment, or URL is null/empty.");
-          return;
-      }
-
+      
       if (!course.getStudents().contains(student)) {
           System.out.println("Student is not enrolled in this course.");
           return;
       }
 
        AssignmentSubmission s = new AssignmentSubmission (assignment,  urlSubmission);
-       student.submitAssignment(s);
+       student.getSubmittedAssignments().add(s);
       System.out.println("Assignment submitted successfully by " + student.getName() + " for course: " + course.getCourseCode());
     }
    

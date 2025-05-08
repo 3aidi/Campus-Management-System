@@ -78,16 +78,7 @@ public class Student extends Person implements Notifiable {
         return new ArrayList<>(submittedAssignments);
     }
 
-    // Submits an assignment if it hasn't already been submitted
-    public boolean submitAssignment(AssignmentSubmission submission) {
-        if (submission != null && !submittedAssignments.contains(submission)) {
-            submittedAssignments.add(submission);
-            return true;
-        }
-        return false;
-    }
-    
-    // Displays the student's profile information
+     // Displays the student's profile information
     @Override
     public void viewProfile() {
         System.out.println("Student Profile:");
