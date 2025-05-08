@@ -1,48 +1,110 @@
 package services;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import entities.people.Student;
+import entities.people.Instructor;
+import entities.people.User;
 
 public class AuthenticationService {
-    // Simple map to store email-password pairs
-    private static final Map<String, String> userPasswords = new HashMap<>();
-    // Map to store email-role pairs
-    private static final Map<String, String> userRoles = new HashMap<>();
+    private static final ArrayList<User> users = new ArrayList<>();
+    private static User currentUser = null;
     
-    // Add some test users
     static {
-        // Admin user
-        userPasswords.put("admin@campus.com", "admin123");
-        userRoles.put("admin@campus.com", "ADMIN");
-        
-        // Instructor user
-        userPasswords.put("instructor@campus.com", "instructor123");
-        userRoles.put("instructor@campus.com", "INSTRUCTOR");
-        
-        // Student user
-        userPasswords.put("student@campus.com", "student123");
-        userRoles.put("student@campus.com", "STUDENT");
+        // Create default admin user
+        User admin = new User("admin@system.com", "admin123", "ADMIN") {
+            @Override
+            public void viewProfile() {
+                System.out.println("Admin Profile:");
+                System.out.println("Email: " + getEmail());
+            }
+        };
+        users.add(admin);
     }
     
-    // Check if login is valid
-    public static boolean checkLogin(String email, String password) {
-        String storedPassword = userPasswords.get(email);
-        return storedPassword != null && storedPassword.equals(password);
+    public static boolean login(String email, String password) {
+        if (email == null || password == null) {
+            return false;
+        }
+        currentUser = users.stream()
+                .filter(user -> user.getEmail().equals(email) && user.getPassword().equals(password))
+                .findFirst()
+                .orElse(null);
+        return currentUser != null;
     }
     
-    // Get user's role
-    public static String getRole(String email) {
-        return userRoles.get(email);
+    public static void logout() {
+        currentUser = null;
     }
     
-    // Add new user
-    public static void addUser(String email, String password, String role) {
-        userPasswords.put(email, password);
-        userRoles.put(email, role);
+    public static User getCurrentUser() {
+        return currentUser;
     }
     
-    // Check if email already exists
+    public static String getCurrentUserRole() {
+        return currentUser != null ? currentUser.getRole() : null;
+    }
+    
+    public static boolean addUser(User user) {
+        if (user == null || user.getEmail() == null || user.getPassword() == null) {
+            return false;
+        }
+        if (!isEmailExists(user.getEmail())) {
+            users.add(user);
+            return true;
+        }
+        return false;
+    }
+    
     public static boolean isEmailExists(String email) {
-        return userPasswords.containsKey(email);
+        if (email == null) {
+            return false;
+        }
+        return users.stream().anyMatch(user -> user.getEmail().equals(email));
+    }
+
+    public static boolean deleteUser(String email) {
+        if (email == null) {
+            return false;
+        }
+        int initialSize = users.size();
+        users.removeIf(user -> user.getEmail().equals(email));
+        return users.size() < initialSize;
+    }
+
+    public static List<User> getUsersByRole(String role) {
+        if (role == null) {
+            return new ArrayList<>();
+        }
+        return users.stream()
+                .filter(user -> user.getRole().equals(role))
+                .collect(Collectors.toList());
+    }
+
+    public static List<Student> getStudents() {
+        return users.stream()
+                .filter(user -> user instanceof Student)
+                .map(user -> (Student) user)
+                .collect(Collectors.toList());
+    }
+
+    public static List<Instructor> getInstructors() {
+        return users.stream()
+                .filter(user -> user instanceof Instructor)
+                .map(user -> (Instructor) user)
+                .collect(Collectors.toList());
+    }
+
+    public static int getTotalUsers() {
+        return users.size();
+    }
+
+    public static boolean isAdmin() {
+        return currentUser != null && "ADMIN".equals(currentUser.getRole());
+    }
+
+    public static boolean isLoggedIn() {
+        return currentUser != null;
     }
 } 

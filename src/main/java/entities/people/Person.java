@@ -4,42 +4,34 @@ package entities.people;
  * The Person class is an abstract base class representing a generic person in the system.
  * It contains common attributes and behaviors shared among all people such as Students and Instructors.
  */
-public abstract class Person {
+public abstract class Person extends User {
 
     // Unique identifier for the person (e.g., student ID or instructor ID)
-    private final String id;
+    private String id;
 
     // Full name of the person
-    private final String name;
+    private String name;
 
-    // Email address of the person
-    private String email;
-
-
-    public Person(String id, String name, String email) {
+    public Person(String id, String name, String email, String password, String role) {
+        super(email, password, role);
         this.id = id;
         this.name = name;
-        this.email = email;
     }
 
-  
     public String getId() {
         return id;
     }
 
+    public void setId(String id) {
+        this.id = id;
+    }
 
     public String getName() {
         return name;
     }
 
-
-    public String getEmail() {
-        return email;
-    }
-
-
-    public void setEmail(String email) {
-        this.email = email;
+    public void setName(String name) {
+        this.name = name;
     }
 
     /**
@@ -48,9 +40,8 @@ public abstract class Person {
      */
     public abstract void viewProfile();
 
-
     @Override
     public String toString() {
-        return "name=" + name + "\n| id=" + id + "\n| email=" + email;
+        return "name=" + name + "\n| id=" + id + "\n| email=" + getEmail();
     }
 }
