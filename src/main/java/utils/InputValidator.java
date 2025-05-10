@@ -2,11 +2,12 @@ package utils;
 
 import entities.people.Instructor;
 import entities.people.Student;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
 
-public class InputValidator {
+public abstract class InputValidator {
 
     // Checks if a string is valid (not null or empty)
     public static boolean isValidString(String input) {
@@ -48,7 +49,7 @@ public class InputValidator {
         }
     }
 
-    // Checks if a string contains only letters and spaces
+    // Checks if a string contains only letters and spaces TO USE FOR NAMES 
     public static boolean isLettersOnly(String input) {
         if (!isValidString(input)) {
             return false;
@@ -60,34 +61,24 @@ public class InputValidator {
         return true;
     }
 
-    // Validates if the email has a correct format
-    public static <T> boolean isValidEmail(String email, Map<String, T> usersMap) {
-    
-    String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-    if (!email.matches(emailRegex)) {
-        System.out.println("Invalid email format. Example: user@example.com");
-        return false;
-    }
-
-    if (usersMap.containsKey(email)) {
-        System.out.println("This email is already registered. Please use a different email.");
-        return false;
-    }
-
-    return true;
-}
-    // Validates if the email has a correct format
+    // Validates if the login email has a correct format 
     public static boolean isValidEmail(String email) {
-    
-    String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-    if (!email.matches(emailRegex)) {
-        System.out.println("Invalid email format. Example: user@example.com");
-        return false;
+        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+        if (!email.matches(emailRegex)) {
+            System.out.println("Invalid email format. Example: user@example.com");
+            return false;
+        }
+        return true;
     }
 
-    return true;
-}
-
+    // Validates if the email that admin set for each member has a correct format and is unique
+    public static <T> boolean isUniqueEmail(String email, Map<String, T> usersMap) {
+        if (usersMap.containsKey(email)) {
+            System.out.println("This email is already registered. Please use a different email.");
+            return false;
+        }
+        return true;
+    }
 
     // Validates if the student level is between 1 and 7
     public static boolean isValidStudentLevel(int level) {
@@ -108,23 +99,23 @@ public class InputValidator {
         return true;
     }
 
-        // Validates if the given string is a valid date (YYYY-MM-DD format) and in future
-      public static boolean isValidDate(String dateStr) {
-    try {
-        LocalDate inputDate = LocalDate.parse(dateStr);
-        if (inputDate.isBefore(LocalDate.now())) {
-            System.out.println("The date should be in the future.");
+    // Validates if the given string is an assignment date in the future (YYYY-MM-DD format)
+    public static boolean isValidDate(String dateStr) {
+        try {
+            LocalDate inputDate = LocalDate.parse(dateStr);
+            if (inputDate.isBefore(LocalDate.now())) {
+                System.out.println("The date should be in the future.");
+                return false;
+            }
+            return true;
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date format. Use YYYY-MM-DD.");
             return false;
         }
-        return true;
-    } catch (DateTimeParseException e) {
-        System.out.println("Invalid date format. Use YYYY-MM-DD.");
-        return false;
     }
-}
 
-       // Validates if the time slot is in the correct format (e.g., Mon 9-10)
-      public static boolean isValidTimeSlot(String timeSlot) {
+    // Validates if the time slot is in the correct format (e.g., Mon 9-10)
+    public static boolean isValidTimeSlot(String timeSlot) {
         if (timeSlot == null || timeSlot.trim().isEmpty()) {
             System.out.println("Invalid time slot: Cannot be null or empty.");
             return false;
@@ -141,38 +132,35 @@ public class InputValidator {
         return true;
     }
 
-
-        // Validates if the provided URL is correct
-        public static boolean isValidURL(String link) {
-            if (link == null || link.trim().isEmpty()) {
-                System.out.println("Invalid URL: Cannot be null or empty.");
-                return false;
-            }
-            // Modified regex: http(s):// is optional now
-            String urlRegex = "^(https?://)?"                        // optional http/https
-                            + "(([\\w\\d\\-]+\\.)+[a-zA-Z]{2,})"  ;   // domain like example.com
-
-            if (!link.matches(urlRegex)) {
-                System.out.println("Invalid URL format. ");
-                return false;
-            }
-
-            return true;
+    // Validates if the provided URL is correct
+    public static boolean isValidURL(String link) {
+        if (link == null || link.trim().isEmpty()) {
+            System.out.println("Invalid URL: Cannot be null or empty.");
+            return false;
         }
 
+        // Modified regex: http(s):// is optional now
+        String urlRegex = "^(https?://)?(([\\w\\d\\-]+\\.)+[a-zA-Z]{2,})";
 
-    // Checks if a student or instructor ID already exists in the list of students
-  public static <T> boolean isDuplicateID(String id, Map<String, T> usersMap) {
-    for (T user : usersMap.values()) {
-        if (user instanceof Student student && student.getId().equals(id)) {
-            System.out.println("A student with this ID already exists. Please enter a different ID.");
-            return true;
-        } else if (user instanceof Instructor instructor && instructor.getId().equals(id)) {
-            System.out.println("An instructor with this ID already exists. Please enter a different ID.");
-            return true;
+        if (!link.matches(urlRegex)) {
+            System.out.println("Invalid URL format.");
+            return false;
         }
+
+        return true;
     }
-    return false;
-}
 
+    // Checks if a student or instructor ID already exists in the list of users
+    public static <T> boolean isDuplicateID(String id, Map<String, T> usersMap) {
+        for (T user : usersMap.values()) {
+            if (user instanceof Student student && student.getId().equals(id)) {
+                System.out.println("A student with this ID already exists. Please enter a different ID.");
+                return true;
+            } else if (user instanceof Instructor instructor && instructor.getId().equals(id)) {
+                System.out.println("An instructor with this ID already exists. Please enter a different ID.");
+                return true;
+            }
+        }
+        return false;
+    }
 }

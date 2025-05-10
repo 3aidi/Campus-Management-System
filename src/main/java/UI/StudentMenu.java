@@ -11,17 +11,18 @@ public class StudentMenu extends AdminMenu {
     private Student student;
 
     // Method to start the student menu and handle user choices
-    
-    public void start( Student s) {
-        student = s;
+    public void start(Student student) {
         if (student == null) {
             System.out.println("Cannot proceed without selecting a student.");
             return;
         }
+
+        this.student = student;
+
         while (true) {
             String border = "=".repeat(20);
             System.out.println(border);
-            System.out.println("  HI " + s.getName() );
+            System.out.println(String.format("  HI %s", student.getName()));
             System.out.println(border);
             System.out.println("1. View Your Enrolled Courses");
             System.out.println("2. View Course Details");
@@ -31,64 +32,92 @@ public class StudentMenu extends AdminMenu {
             System.out.println("6. View Your Messages (" + student.getMessages().size() + " messages)");
             System.out.println("7. View Profile");
             System.out.println("8. Log Out");
+
             int choice = InputHandler.getIntInput("Enter your choice: ");
 
-
             switch (choice) {
-                case 1 -> viewAvailableCourses();   // View available courses
-                case 2 -> getCourseDetails();      // Get details of a selected course
-                case 3 -> submitAssignment();      // Submit assignment solution
-                case 4 -> viewCourseAssignments(); // View course assignments
-                case 5 -> viewGpa();               // View the student's GPA
-                case 6 -> student.readMessages();// View the student's messages
-                case 7 -> student.viewProfile();   // View the student's profile
+                case 1 -> viewAvailableCourses();
+                case 2 -> getCourseDetails();
+                case 3 -> {
+                    submitAssignment();
+                    waitForUser();
+                }
+                case 4 -> {
+                    viewCourseAssignments();
+                    waitForUser();
+                }
+                case 5 -> {
+                    viewGpa();
+                    waitForUser();
+                }
+                case 6 -> {
+                    student.readMessages();
+                    waitForUser();
+                }
+                case 7 -> {
+                    student.viewProfile();
+                    waitForUser();
+                }
                 case 8 -> {
                     System.out.println("Logging out...");
-                    return;  // Log out of the student menu
+                    return;
                 }
-                default -> System.out.println("Invalid choice."); // Handle invalid input
+                default -> System.out.println("Invalid choice.");
             }
         }
     }
 
-    // Method to submit an assignment solution
+    // Submit an assignment solution
     private void submitAssignment() {
-        Course course = selectCourse(student); // Select the course for assignment submission
-        Assignment assignment = selectAssignment(course); // Select the assignment to submit
-        if (assignment == null) return;
-        String urlSubmission = InputHandler.getURLInput("Send the assignment file URL: "); // Get the assignment file URL
-        CourseService.submitAssignment(course, student, assignment, urlSubmission); // Submit the assignment
+        Course course = selectCourse(student);
+        Assignment assignment = selectAssignment(course);
+        if (assignment.isOverdue()) {
+           System.out.println("This assignment is overdue. You cannot submit it.");
+           return;
+       }
+
+        String urlSubmission = InputHandler.getURLInput("Send the assignment file URL: ");
+        CourseService.submitAssignment(course, student, assignment, urlSubmission);
+        System.out.println("Assignment submitted successfully.");
     }
 
-    // Method to view all assignments for a selected course
+    // View all assignments in a selected course
     private void viewCourseAssignments() {
-        Course c = selectCourse(student); // Select the course to view assignments
-        CourseService.listAssignments(c); // List assignments for the selected course
+        Course course = selectCourse(student);
+        if (course == null) return;
+
+        CourseService.listAssignments(course);
     }
 
-    // Method to view the student's GPA
+    // View student GPA
     private void viewGpa() {
-        System.out.println("Your GPA is: " + student.getGPA()); // Display the student's GPA
+        System.out.println("Your GPA is: " + student.getGPA());
     }
-    
-     // Method to select a course from the student enrolled courses list
+
+    // Select course from student's enrolled courses
     protected Course selectCourse(Student s) {
-    if (s.getEnrolledCourses().isEmpty()) {
-        System.out.println("No courses available for this instructor.");
-        return null;
-    }
-    int choice = -1;
-    while (choice < 1 || choice > s.getEnrolledCourses().size()) {
-        System.out.println("Select one of your courses:");
-        for (int i = 0; i < s.getEnrolledCourses().size() ; i++) {
-            System.out.println((i + 1) + ". " + s.getEnrolledCourses().get(i).getCourseCode());
+        if (s.getEnrolledCourses().isEmpty()) {
+            System.out.println("You are not enrolled in any courses.");
+            return null;
         }
-        choice = InputHandler.getIntInput("Enter choice: ");
-        if (choice < 1 || choice > s.getEnrolledCourses().size()) {
-            System.out.println("Invalid choice. Please try again.");
+
+        int choice = -1;
+        while (choice < 1 || choice > s.getEnrolledCourses().size()) {
+            System.out.println("Select one of your courses:");
+            for (int i = 0; i < s.getEnrolledCourses().size(); i++) {
+                System.out.println((i + 1) + ". " + s.getEnrolledCourses().get(i).getCourseCode());
+            }
+            choice = InputHandler.getIntInput("Enter choice: ");
+            if (choice < 1 || choice > s.getEnrolledCourses().size()) {
+                System.out.println("Invalid choice. Please try again.");
+            }
         }
+        return s.getEnrolledCourses().get(choice - 1);
     }
-    return s.getEnrolledCourses().get(choice - 1);
-}
-    
+
+    // Pause until user presses Enter
+    private void waitForUser() {
+        System.out.print("Press Enter to continue...");
+        InputHandler.getStringInput("");
+    }
 }

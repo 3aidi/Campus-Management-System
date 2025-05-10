@@ -32,9 +32,17 @@ public class Assignment {
         return deadline;
     }
 
-    // Returns a string representation of the assignment including title, description, and deadline
+    // Checks if the assignment is overdue based on the current date
+    public boolean isOverdue() {
+        return LocalDate.now().isAfter(deadline);
+    }
+
+    // Returns a formatted string representation of the assignment
     @Override
     public String toString() {
-        return title + " – " + description + " (Deadline: " + deadline + ")";
+        return "Title: " + title +
+               "\nDescription: " + description +
+               "\nDeadline: " + deadline +
+               (isOverdue() ? " (Overdue)" : "");
     }
 }

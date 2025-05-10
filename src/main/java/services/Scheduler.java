@@ -3,27 +3,40 @@ package services;
 import entities.campus.Room;
 
 public class Scheduler {
+
+    // Checks if the room is available for the given time slot
+    private static boolean isAvailable(Room room, String timeSlot) {
+        return !room.getBookedSlots().contains(timeSlot);
+    }
+
+    // Schedules a room for the given time slot
     public static void scheduleRoom(Room room, String timeSlot) {
-        if (room == null || timeSlot == null || timeSlot.isEmpty()) {
-            System.out.println("Invalid room or time slot.");
-            return;
+        if (isAvailable(room, timeSlot)) {
+            room.getBookedSlots().add(timeSlot);
+            System.out.println("Room " + room.getRoomNumber() + " reserved for " + timeSlot);
+        } else {
+            System.out.println("Room " + room.getRoomNumber() + " is already booked for " + timeSlot);
         }
-        room.reserve(timeSlot);
     }
 
+    // Unreserves a room for the given time slot
     public static void unreserveRoom(Room room, String timeSlot) {
-        if (room == null || timeSlot == null || timeSlot.isEmpty()) {
-            System.out.println("Invalid room or time slot.");
-            return;
+        if (room.getBookedSlots().remove(timeSlot)) {
+            System.out.println("Reservation for " + timeSlot + " in Room " + room.getRoomNumber() + " canceled.");
+        } else {
+            System.out.println("No reservation found for " + timeSlot + " in Room " + room.getRoomNumber() + ".");
         }
-        room.unreserve(timeSlot);
     }
 
+    // Displays the room's schedule
     public static void viewSchedule(Room room) {
-        if (room == null) {
-            System.out.println("Invalid room.");
-            return;
+        System.out.println("Booked slots for Room " + room.getRoomNumber() + ":");
+        if (room.getBookedSlots().isEmpty()) {
+            System.out.println("No booked slots.");
+        } else {
+            for (String slot : room.getBookedSlots()) {
+                System.out.println(" • " + slot);
+            }
         }
-        room.showBookedSlots();
     }
 }
