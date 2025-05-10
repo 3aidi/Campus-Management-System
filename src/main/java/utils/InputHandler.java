@@ -1,15 +1,12 @@
 package utils;
 
-import entities.people.Instructor;
-import entities.people.Student;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.util.Map;
 
-public class InputHandler {
+public abstract class InputHandler {
     private static final Scanner scanner = new Scanner(System.in);
 
-    // Method to get a valid string input from the user
     public static String getStringInput(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -20,7 +17,6 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid integer input from the user
     public static int getIntInput(String prompt) {
         while (true) {
             try {
@@ -33,7 +29,6 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid ID input (numbers only)
     public static String getIdInput(String prompt) {
         while (true) {
             String input = getStringInput(prompt);
@@ -43,29 +38,15 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid student ID input, ensuring no duplicates
-   public static String getStudentIdInput(String prompt, Map<String, Student> studentsMap) {
-    while (true) {
-        String id = getStringInput(prompt);
-        // Check if id contains only numbers and if it's not a duplicate
-        if (InputValidator.isNumbersOnly(id) && !InputValidator.isDuplicateID(id, studentsMap)) {
-            return id;
-        }
-    }
-}
-
-
-    // Method to get a valid instructor ID input, ensuring no duplicates
-    public static String getInstructorIdInput(String prompt, Map<String, Instructor> instructorsMap) {
+    public static <T> String getUniqueIdInput(String prompt, Map<String, T> idMap) {
         while (true) {
-            String id = getStringInput(prompt);
-            if (InputValidator.isNumbersOnly(id) && !(InputValidator.isDuplicateID(id, instructorsMap))) {
+            String id = getIdInput(prompt);
+            if (!InputValidator.isDuplicateID(id, idMap)) {
                 return id;
             }
         }
     }
 
-    // Method to get a valid GPA input
     public static String getGpaInput(String prompt) {
         while (true) {
             String input = getStringInput(prompt);
@@ -75,7 +56,6 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid name input (letters only and spaces)
     public static String getNameInput(String prompt) {
         while (true) {
             String input = getStringInput(prompt);
@@ -85,35 +65,24 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid email input
-   public static String getEmailInput(String prompt) {
-    while (true) {
-        String input = getStringInput(prompt);
-        if (InputValidator.isValidEmail(input)) {
-            return input;
+    public static String getEmailInput(String prompt) {
+        while (true) {
+            String input = getStringInput(prompt);
+            if (InputValidator.isValidEmail(input)) {
+                return input;
+            }
         }
     }
-}
-    // Method to get a valid email input
-   public static String getStudentEmailInput(String prompt, Map<String, Student> studentsMap) {
-    while (true) {
-        String input = getStringInput(prompt);
-        if (InputValidator.isValidEmail(input, studentsMap)) {
-            return input;
-        }
-    }
-}
-   
-   public static String getInstructorsEmailInput(String prompt, Map<String, Instructor> instructorsMap) {
-    while (true) {
-        String input = getStringInput(prompt);
-        if (InputValidator.isValidEmail(input, instructorsMap)) {
-            return input;
-        }
-    }
-}
 
-    // Method to get a valid student level input
+    public static <T> String getUniqueEmailInput(String prompt, Map<String, T> emailMap) {
+        while (true) {
+            String input = getEmailInput(prompt);
+            if (InputValidator.isUniqueEmail(input, emailMap)) {
+                return input;
+            }
+        }
+    }
+
     public static int getStudentLevel(String prompt) {
         while (true) {
             int level = getIntInput(prompt);
@@ -123,7 +92,6 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid capacity input
     public static int getCapacity(String prompt) {
         while (true) {
             int capacity = getIntInput(prompt);
@@ -133,7 +101,6 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid date input (in YYYY-MM-DD format)
     public static LocalDate getDateInput(String prompt) {
         while (true) {
             String dateStr = getStringInput(prompt);
@@ -143,7 +110,6 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid time slot input (day and time range)
     public static String getTimeSlot(String prompt) {
         while (true) {
             String timeSlot = getStringInput(prompt);
@@ -153,7 +119,6 @@ public class InputHandler {
         }
     }
 
-    // Method to get a valid URL input
     public static String getURLInput(String prompt) {
         while (true) {
             String input = getStringInput(prompt);

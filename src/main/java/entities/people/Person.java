@@ -12,27 +12,34 @@ public abstract class Person extends User {
     // Full name of the person
     private String name;
 
-    public Person(String id, String name, String email, String password, String role) {
-        super(email, password, role);
+    // Constructor: Initializes a person with id, name, email, and password
+    public Person(String id, String name, String email, String password) {
+        super(email, password);
         this.id = id;
         this.name = name;
     }
 
+    // ------------------ Getters ------------------
+
     public String getId() {
         return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
+    // ------------------ Setters ------------------
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
+
+    // ------------------ Abstract Behavior ------------------
 
     /**
      * Abstract method to be implemented by subclasses to display the profile details of the person.
@@ -40,6 +47,8 @@ public abstract class Person extends User {
      */
     @Override
     public abstract void viewProfile();
+
+    // ------------------ String Representation ------------------
 
     @Override
     public String toString() {

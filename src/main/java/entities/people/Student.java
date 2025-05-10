@@ -16,8 +16,8 @@ public class Student extends Person implements Notifiable {
 
     // List of courses the student is currently enrolled in
     private final List<Course> enrolledCourses;
-    
-    // List of messages the student recived 
+
+    // List of messages the student received
     private final List<String> messages;
 
     // List of assignments submitted by the student
@@ -29,9 +29,9 @@ public class Student extends Person implements Notifiable {
     // Academic level of the student (e.g., 1 = First Year)
     private int level;
 
-    // Creates a student with the specified ID, name, email, and academic level
+    // Constructor: Creates a student with the specified ID, name, email, and academic level
     public Student(String id, String name, String email, String password, int level) {
-        super(id, name, email, password, "STUDENT");
+        super(id, name, email, password);
         this.level = level;
         this.enrolledCourses = new ArrayList<>();
         this.submittedAssignments = new ArrayList<>();
@@ -39,88 +39,43 @@ public class Student extends Person implements Notifiable {
         this.GPA = 0.0;
     }
 
-    // Returns the list of enrolled courses
+    // ------------------ Getters ------------------
+
     public List<Course> getEnrolledCourses() {
         return new ArrayList<>(enrolledCourses);
     }
-    
-    // Returns the list of  messages  
+
     public List<String> getMessages() {
         return new ArrayList<>(messages);
     }
 
-    // Returns the current GPA
     public double getGPA() {
         return GPA;
     }
 
-    // Sets the GPA value
+    public int getLevel() {
+        return level;
+    }
+
+    public List<AssignmentSubmission> getSubmittedAssignments() {
+        return new ArrayList<>(submittedAssignments);
+    }
+
+    // ------------------ Setters ------------------
+
     public void setGPA(double gpa) {
         if (gpa >= 0.0 && gpa <= 4.0) {
             this.GPA = gpa;
         }
     }
 
-    // Returns the academic level of the student
-    public int getLevel() {
-        return level;
-    }
-
-    // Updates the academic level
     public void setLevel(int level) {
         if (level >= 1 && level <= 7) {
             this.level = level;
         }
     }
 
-    // Returns the list of assignments submitted by the student
-    public List<AssignmentSubmission> getSubmittedAssignments() {
-        return new ArrayList<>(submittedAssignments);
-    }
-
-     // Displays the student's profile information
-    @Override
-    public void viewProfile() {
-        System.out.println("Student Profile:");
-        System.out.println("ID: " + getId());
-        System.out.println("Name: " + getName());
-        System.out.println("Email: " + getEmail());
-        System.out.println("Level: " + level);
-        System.out.println("GPA: " + String.format("%.2f", GPA));
-        System.out.println("Enrolled Courses: " + enrolledCourses.size());
-    }
-
-    // Handles notifications sent to the student
-    @Override
-    public void receiveNotification(String message) {
-        if (message != null && !message.trim().isEmpty()) {
-            messages.add(message);
-        }
-    }
-   
-    @Override
-    public void readMessages() {
-        if (messages.isEmpty()) {
-            System.out.println("No messages.");
-        } else {
-            System.out.println("Messages for " + getName() + ":");
-            messages.forEach(System.out::println);
-        }
-    }
-
-    // Returns a string representation of the student's details
-    @Override
-    public String toString() {
-        String[] levelNames = {
-            "", "First Year", "Second Year", "Third Year",
-            "Fourth Year", "Fifth Year", "Sixth Year", "Seventh Year"
-        };
-
-        return "Student with " + super.toString() +
-               "\n| Level: " + levelNames[level] +
-               "\n| GPA: " + String.format("%.2f", GPA) +
-               "\n| Courses: " + (enrolledCourses.isEmpty() ? "no enrolled courses yet" : enrolledCourses);
-    }
+    // ------------------ Enrollment Actions ------------------
 
     public boolean enrollInCourse(Course course) {
         if (course != null && !enrolledCourses.contains(course)) {
@@ -132,5 +87,50 @@ public class Student extends Person implements Notifiable {
 
     public boolean dropCourse(Course course) {
         return course != null && enrolledCourses.remove(course);
+    }
+
+    // ------------------ Profile & Notifications ------------------
+
+    @Override
+    public void viewProfile() {
+        System.out.println("Student Profile:");
+        System.out.println("ID: " + getId());
+        System.out.println("Name: " + getName());
+        System.out.println("Email: " + getEmail());
+        System.out.println("Level: " + level);
+        System.out.println("GPA: " + String.format("%.2f", GPA));
+        System.out.println("Enrolled Courses: " + enrolledCourses.size());
+    }
+
+    @Override
+    public void receiveNotification(String message) {
+        if (message != null && !message.trim().isEmpty()) {
+            messages.add(message);
+        }
+    }
+
+    @Override
+    public void readMessages() {
+        if (messages.isEmpty()) {
+            System.out.println("No messages.");
+        } else {
+            System.out.println("Messages for " + getName() + ":");
+            messages.forEach(System.out::println);
+        }
+    }
+
+    // ------------------ String Representation ------------------
+
+    @Override
+    public String toString() {
+        String[] levelNames = {
+            "", "First Year", "Second Year", "Third Year",
+            "Fourth Year", "Fifth Year", "Sixth Year", "Seventh Year"
+        };
+
+        return "Student with " + super.toString() +
+               "\n| Level: " + levelNames[level] +
+               "\n| GPA: " + String.format("%.2f", GPA) +
+               "\n| Courses: " + (enrolledCourses.isEmpty() ? "no enrolled courses yet" : enrolledCourses);
     }
 }

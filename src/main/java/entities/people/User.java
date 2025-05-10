@@ -3,12 +3,12 @@ package entities.people;
 public abstract class User {
     private String email;
     private String password;
-    private String role;
+    
 
-    public User(String email, String password, String role) {
+    public User(String email, String password) {
         this.email = email;
         this.password = password;
-        this.role = role;
+        
     }
 
     public String getEmail() {
@@ -25,14 +25,6 @@ public abstract class User {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
     }
 
     public abstract void viewProfile();
