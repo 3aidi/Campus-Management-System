@@ -66,6 +66,17 @@ public class StudentMenu extends AdminMenu {
             }
         }
     }
+    
+     // Displays a list of available courses using the CourseService.
+    protected void viewAvailableCourses() {
+        CourseService.viewAvailableCourses(student.getEnrolledCourses());
+    }
+
+    // Displays the details of a selected course.
+    protected void getCourseDetails() {
+        Course c = selectCourse(student);
+        System.out.println(c.toString());
+    }
 
     // Submit an assignment solution
     private void submitAssignment() {
@@ -95,7 +106,7 @@ public class StudentMenu extends AdminMenu {
     }
 
     // Select course from student's enrolled courses
-    protected Course selectCourse(Student s) {
+    private Course selectCourse(Student s) {
         if (s.getEnrolledCourses().isEmpty()) {
             System.out.println("You are not enrolled in any courses.");
             return null;
@@ -115,9 +126,4 @@ public class StudentMenu extends AdminMenu {
         return s.getEnrolledCourses().get(choice - 1);
     }
 
-    // Pause until user presses Enter
-    private void waitForUser() {
-        System.out.print("Press Enter to continue...");
-        InputHandler.getStringInput("");
-    }
 }

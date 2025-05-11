@@ -16,9 +16,6 @@ public class Room extends CampusResource {
 
     // ------------------ Constructor ------------------
 
-    /**
-     * Initializes the room with capacity, room number, and building.
-     */
     public Room(int capacity, String roomNumber, String building) {
         super(capacity);
         this.roomNumber = roomNumber;

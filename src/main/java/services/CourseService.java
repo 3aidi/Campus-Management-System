@@ -7,6 +7,7 @@ import entities.people.Student;
 import entities.people.Instructor;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public final class CourseService {
 
@@ -48,10 +49,10 @@ public final class CourseService {
     }
 
     // Remove an instructor from a course
-    public static void removeInstructor(Course c, Instructor i) {
-        if (i.getTeachingCourses().contains(c)) {
+    public static void removeInstructor(Course c) {
+        if (c.getInstructor().getTeachingCourses().contains(c)) {
             c.setInstructor(null);
-            i.getTeachingCourses().remove(c);
+            c.getInstructor().getTeachingCourses().remove(c);
         }
     }
 
@@ -89,7 +90,7 @@ public final class CourseService {
     }
 
     // View all available courses
-    public static void viewAvailableCourses(ArrayList<Course> availableCourses) {
+    public static void viewAvailableCourses( List<Course> availableCourses) {
         if (availableCourses.isEmpty()) {
             System.out.println("No courses available.");
             return;
