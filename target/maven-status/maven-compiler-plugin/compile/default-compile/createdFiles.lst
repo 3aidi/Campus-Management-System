@@ -1,15 +1,14 @@
 services\CourseService.class
 utils\Notifiable.class
 services\NotificationService.class
-entities\campus\Lab.class
 services\Scheduler.class
 app\Main.class
-entities\campus\Library.class
 utils\InputValidator.class
 entities\people\Instructor.class
 entities\Assignment.class
 entities\campus\CampusResource.class
 UI\InstructorMenu.class
+services\NotificationService$1.class
 UI\StudentMenu.class
 entities\AssignmentSubmission.class
 entities\people\Person.class
