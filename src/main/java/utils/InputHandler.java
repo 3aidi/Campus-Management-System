@@ -1,5 +1,6 @@
 package utils;
 
+import entities.people.User;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.util.Map;
@@ -38,10 +39,10 @@ public abstract class InputHandler {
         }
     }
 
-    public static <T> String getUniqueIdInput(String prompt, Map<String, T> idMap) {
+    public static  String getUniqueIdInput(String prompt, Map<String, User> UsersMaps) {
         while (true) {
             String id = getIdInput(prompt);
-            if (!InputValidator.isDuplicateID(id, idMap)) {
+            if (!InputValidator.isDuplicateID(id, UsersMaps)) {
                 return id;
             }
         }
@@ -74,10 +75,10 @@ public abstract class InputHandler {
         }
     }
 
-    public static <T> String getUniqueEmailInput(String prompt, Map<String, T> emailMap) {
-        while (true) {
+    public static  String getUniqueEmailInput(String prompt , Map<String, User> UsersMaps  ) {
+        while (true) {        
             String input = getEmailInput(prompt);
-            if (InputValidator.isUniqueEmail(input, emailMap)) {
+            if (InputValidator.isUniqueEmail(input, UsersMaps)) {
                 return input;
             }
         }

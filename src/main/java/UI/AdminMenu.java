@@ -3,22 +3,21 @@ package UI;
 import utils.InputHandler;
 import entities.Assignment;
 import entities.Course;
-import entities.people.Student;
-import entities.people.Instructor;
 import entities.campus.Room;
-import services.NotificationService;
-import services.Scheduler;
-import services.CourseService;
+import entities.people.*;
+import services.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Scanner;
 
 public class AdminMenu {
     private static final Map<String, Student> studentsMap = new HashMap<>();
     private static final Map<String, Instructor> instructorsMap = new HashMap<>();
+    private static final Map<String, User> UsersMaps = new HashMap<>();
+ 
     private static final Map<String, String> AdminsMap = new HashMap<>();
-
     static {
         AdminsMap.put("mahmoud@ksiu.com", "mahmoud");
         AdminsMap.put("khaled@ksiu.com", "khaled");
@@ -92,27 +91,29 @@ public class AdminMenu {
    // Creates a new student account by gathering input and adding the student to the system.
     private void createStudentAccount() {
         System.out.println("\nCreate Student Account");
-        String id = InputHandler.getUniqueIdInput("Enter student ID: ", studentsMap);
+        String id = InputHandler.getUniqueIdInput("Enter student ID: ", UsersMaps);
         String name = InputHandler.getNameInput("Enter student name: ");
         int level = InputHandler.getStudentLevel("Enter student level (1-7): ");
-        String email = InputHandler.getUniqueEmailInput("Enter student email: ", studentsMap);
+        String email = InputHandler.getUniqueEmailInput("Enter student email: ", UsersMaps);
         String password = InputHandler.getStringInput("Enter password : ");
         
         Student student = new Student(id, name, email, password, level);
         studentsMap.put(email, student);
+        UsersMaps.put(email, student);
         System.out.println("Student account created successfully!");
     }
 
     // Creates a new instructor account by gathering input and adding the instructor to the system.
     private void createInstructorAccount() {
         System.out.println("\nCreate Instructor Account");
-        String id = InputHandler.getUniqueIdInput("Enter instructor ID: ", instructorsMap);
+        String id = InputHandler.getUniqueIdInput("Enter instructor ID: ", UsersMaps);
         String name = InputHandler.getNameInput("Enter instructor name: ");
-        String email = InputHandler.getUniqueEmailInput("Enter instructor email: ", instructorsMap);
+        String email = InputHandler.getUniqueEmailInput("Enter instructor email: ", UsersMaps);
         String password = InputHandler.getStringInput("Enter password : ");
   
         Instructor instructor = new Instructor(id, name, email, password);
         instructorsMap.put(email, instructor);
+        UsersMaps.put(email, instructor);
         System.out.println("Instructor account created successfully!");
     }
 
@@ -234,26 +235,30 @@ public class AdminMenu {
     }
 
     // Prompts the admin to select a student from the list and returns the selected student.
-    private Student selectStudent() {
+    protected Student selectStudent() {
         if (studentsMap.isEmpty()) {
             System.out.println("No students available.");
             return null;
         }
+
         System.out.println("Select a student:");
-        int index = 1;
-        for (Student s : studentsMap.values()) {
-            System.out.println(index + ". " + s.getName());
-            index++;
+        ArrayList<Student> studentList = new ArrayList<>(studentsMap.values());
+
+        for (int i = 0; i < studentList.size(); i++) {
+            System.out.println((i + 1) + ". " + studentList.get(i).getName());
         }
+
         int choice = -1;
-        while (choice < 1 || choice > studentsMap.size()) {
+        while (choice < 1 || choice > studentList.size()) {
             choice = InputHandler.getIntInput("Enter choice: ");
-            if (choice < 1 || choice > studentsMap.size()) {
+            if (choice < 1 || choice > studentList.size()) {
                 System.out.println("Invalid choice. Please try again.");
             }
         }
-        return (Student) studentsMap.values().toArray()[choice - 1];
+
+        return studentList.get(choice - 1);
     }
+
     
     // Prompts the admin to select a student from a course  and returns the selected student.
     protected Student selectStudent(Course course) {
@@ -277,26 +282,30 @@ public class AdminMenu {
        }
 
     // Prompts the admin to select an instructor from the list and returns the selected instructor.
-    private Instructor selectInstructor() {
+   private Instructor selectInstructor() {
         if (instructorsMap.isEmpty()) {
             System.out.println("No instructors available.");
             return null;
         }
+
         System.out.println("Select an instructor:");
-        int index = 1;
-        for (Instructor i : instructorsMap.values()) {
-            System.out.println(index + ". " + i.getName());
-            index++;
+        ArrayList<Instructor> instructorList = new ArrayList<>(instructorsMap.values());
+
+        for (int i = 0; i < instructorList.size(); i++) {
+            System.out.println((i + 1) + ". " + instructorList.get(i).getName());
         }
+
         int choice = -1;
-        while (choice < 1 || choice > instructorsMap.size()) {
+        while (choice < 1 || choice > instructorList.size()) {
             choice = InputHandler.getIntInput("Enter choice: ");
-            if (choice < 1 || choice > instructorsMap.size()) {
+            if (choice < 1 || choice > instructorList.size()) {
                 System.out.println("Invalid choice. Please try again.");
             }
         }
-        return (Instructor) instructorsMap.values().toArray()[choice - 1];
+
+        return instructorList.get(choice - 1);
     }
+
 
     // Prompts the admin to select a course from the list and returns the selected course.
     private Course selectCourse() {
@@ -382,7 +391,8 @@ public class AdminMenu {
     //Ask user to Press Enter to continue
     protected void waitForUser() {
         System.out.print("Press Enter to continue...");
-        InputHandler.getStringInput("");
+        Scanner in = new Scanner (System.in);
+        String key = in.nextLine();
     }
 
     // Returns the map of all students.

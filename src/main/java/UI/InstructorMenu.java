@@ -52,7 +52,9 @@ public class InstructorMenu extends AdminMenu {
                 case 7 -> scheduleRoom();
                 case 8 -> unreserveRoom();
                 case 9 -> createAssignment();
-                case 10 -> viewStudentsAssignments();
+                case 10 -> {
+                      viewStudentsAssignments();
+                     waitForUser();}              
                 case 11 -> {
                     inst.readMessages();
                     waitForUser();
@@ -73,11 +75,13 @@ public class InstructorMenu extends AdminMenu {
     @Override
     protected void enrollStudent() {
         Course course = selectCourse(inst);
-        Student student = selectStudent(course);
-        CourseService.enrolStudent(course, student);
-        
-        System.out.println("Enrolled " + student.getName() + " in " + course.getCourseCode());
-        waitForUser();
+        if( course != null ) {
+            Student student = selectStudent();
+            CourseService.enrolStudent(course, student);
+
+            System.out.println("Enrolled " + student.getName() + " in " + course.getCourseCode());
+            waitForUser();     
+        }      
     }
 
     @Override
@@ -147,7 +151,7 @@ public class InstructorMenu extends AdminMenu {
     private  Course selectCourse(Instructor inst) {
         if (inst.getTeachingCourses().isEmpty()) {
             System.out.println("No courses available for this instructor.");
-            return null;
+            return null ;
         }
         int choice = -1;
         while (choice < 1 || choice > inst.getTeachingCourses().size()) {

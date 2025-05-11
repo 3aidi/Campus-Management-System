@@ -2,6 +2,7 @@ package utils;
 
 import entities.people.Instructor;
 import entities.people.Student;
+import entities.people.User;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -72,8 +73,8 @@ public abstract class InputValidator {
     }
 
     // Validates if the email that admin set for each member has a correct format and is unique
-    public static <T> boolean isUniqueEmail(String email, Map<String, T> usersMap) {
-        if (usersMap.containsKey(email)) {
+    public static  boolean isUniqueEmail(String email, Map<String, User> UsersMaps) {
+        if (UsersMaps.containsKey(email)) {
             System.out.println("This email is already registered. Please use a different email.");
             return false;
         }
@@ -151,8 +152,8 @@ public abstract class InputValidator {
     }
 
     // Checks if a student or instructor ID already exists in the list of users
-    public static <T> boolean isDuplicateID(String id, Map<String, T> usersMap) {
-        for (T user : usersMap.values()) {
+    public static  boolean isDuplicateID(String id, Map<String, User> UsersMaps) {
+        for (User user : UsersMaps.values()) {
             if (user instanceof Student student && student.getId().equals(id)) {
                 System.out.println("A student with this ID already exists. Please enter a different ID.");
                 return true;
