@@ -13,10 +13,7 @@ public class InstructorMenu extends AdminMenu {
 
     // Method to start the instructor menu and handle user choices
     public void start(Instructor inst) {
-        if (inst == null) {
-            System.out.println("Cannot proceed without selecting an Instructor.");
-            return;
-        }
+    
         this.inst = inst; // Assign the passed instructor
 
         while (true) {
@@ -28,50 +25,47 @@ public class InstructorMenu extends AdminMenu {
             // Display menu options
             System.out.println("1. Enroll Student in Your Course");
             System.out.println("2. Drop Student from Your Course");
-            System.out.println("3. View Your Course Details");
-            System.out.println("4. Assign Student GPA");
-            System.out.println("5. Send Notification to Student on the platform");
-            System.out.println("6. Send Notification to All Students in Course on the platform");
+            System.out.println("3. Create New Assignment");
+            System.out.println("4. View All Assignment Submissions");
+            System.out.println("5. Assign Student GPA");
+            System.out.println("6. View Your Course Details");
             System.out.println("7. Reserve Room");
             System.out.println("8. Cancel Room Reservation");
-            System.out.println("9. Create New Assignment");
-            System.out.println("10. View All Assignment Submissions");
-            System.out.println("11. View Your Messages (" + inst.getMessages().size() + " messages)");
-            System.out.println("12. View Profile");
-            System.out.println("13. Log Out");
+            System.out.println(  "9. View Your Messages (" + inst.getMessages().size() + " messages)");
+            System.out.println("10. Send Notification to Student on the platform");
+            System.out.println("11. Send Notification to All Students in Course on the platform");
+            System.out.println("12. Send Email to Student");
+            System.out.println("13. Send Email to All Students in Course");
+            System.out.println("14. View Profile");
+            System.out.println("15. Log Out");
 
             int choice = InputHandler.getIntInput("Enter your choice: ");
 
             switch (choice) {
                 case 1 -> enrollStudent();
                 case 2 -> dropStudent();
-                case 3 -> getCoursesDetails();
-                case 4 -> gradeStudent();
-                case 5 -> sendNotificationToStudentOnThePlatform();
-                case 6 -> sendNotificationToCourseStudentsOnThePlatform();
+                case 3 -> createAssignment();
+                case 4 -> viewStudentsAssignments();
+                case 5 -> gradeStudent();
+                case 6 -> getCoursesDetails();
                 case 7 -> scheduleRoom();
                 case 8 -> unreserveRoom();
-                case 9 -> createAssignment();
-                case 10 -> {
-                      viewStudentsAssignments();
-                     waitForUser();}              
-                case 11 -> {
-                    inst.readMessages();
-                    waitForUser();
-                }
-                case 12 -> {
-                    inst.viewProfile();
-                    waitForUser();
-                }
-                case 13 -> {
+                case 9 -> inst.readMessages();
+                case 10 -> sendNotificationToStudentOnThePlatform();
+                case 11 -> sendNotificationToCourseStudentsOnThePlatform();
+                case 12 -> sendEmailToStudent();
+                case 13 -> sendEmailToCourseStudents();
+                case 14 -> inst.viewProfile();
+                case 15 -> {
                     System.out.println("Logging out...");
                     return;
                 }
                 default -> System.out.println("Invalid choice.");
             }
         }
+        
     }
-
+    
     @Override
     protected void enrollStudent() {
         Course course = selectCourse(inst);
@@ -113,6 +107,29 @@ public class InstructorMenu extends AdminMenu {
         System.out.println("Notification sent to all students in " + course.getCourseCode());
         waitForUser();
     }
+
+    @Override
+    protected void sendEmailToStudent() {
+        Course course = selectCourse(inst);
+        Student student = selectStudent(course);
+        String subject = InputHandler.getStringInput("Enter email subject: ");
+        String message = InputHandler.getStringInput("Enter email message: ");
+        NotificationService.sendEmail(student, subject, message);
+        System.out.println("Email sent to " + student.getName());
+        waitForUser();
+    }
+    
+    // Sends an Email message to a selected students course.
+    @Override
+    protected void sendEmailToCourseStudents() {
+        Course course = selectCourse(inst);
+        String subject = InputHandler.getStringInput("Enter email subject: ");
+        String message = InputHandler.getStringInput("Enter email message: ");
+        NotificationService.sendEmailToCourseStudents(course, subject, message);
+        System.out.println("Email sent to all students in " + course.getCourseCode());
+        waitForUser();
+    }
+    
 
     private void createAssignment() {
         Course course = selectCourse(inst);

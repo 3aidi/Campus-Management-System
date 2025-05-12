@@ -15,13 +15,13 @@ import java.util.List;
 public class Student extends Person implements Notifiable {
 
     // List of courses the student is currently enrolled in
-    private final List<Course> enrolledCourses;
+    private final ArrayList<Course> enrolledCourses;
 
     // List of messages the student received
-    private final List<String> messages;
+    private final ArrayList<String> messages;
 
     // List of assignments submitted by the student
-    private final List<AssignmentSubmission> submittedAssignments;
+    private final ArrayList<AssignmentSubmission> submittedAssignments;
 
     // Student's GPA value
     private double GPA;
@@ -41,12 +41,12 @@ public class Student extends Person implements Notifiable {
 
     // ------------------ Getters ------------------
 
-    public List<Course> getEnrolledCourses() {
-        return new ArrayList<>(enrolledCourses);
+    public ArrayList<Course> getEnrolledCourses() {
+        return enrolledCourses;
     }
 
     public List<String> getMessages() {
-        return new ArrayList<>(messages);
+        return messages;
     }
 
     public double getGPA() {
@@ -58,9 +58,10 @@ public class Student extends Person implements Notifiable {
     }
 
     public List<AssignmentSubmission> getSubmittedAssignments() {
-        return new ArrayList<>(submittedAssignments);
+        return submittedAssignments;
     }
 
+    
     // ------------------ Setters ------------------
 
     public void setGPA(double gpa) {

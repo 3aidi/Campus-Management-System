@@ -32,11 +32,11 @@ public class Instructor extends Person implements Notifiable {
     // ------------------ Getters ------------------
 
     public List<Course> getTeachingCourses() {
-        return new ArrayList<>(teachingCourses);
+        return teachingCourses;
     }
 
     public List<String> getMessages() {
-        return new ArrayList<>(messages);
+        return messages;
     }
 
     // ------------------ Profile ------------------

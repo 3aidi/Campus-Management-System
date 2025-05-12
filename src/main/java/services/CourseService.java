@@ -7,7 +7,7 @@ import entities.people.Student;
 import entities.people.Instructor;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
+
 
 public final class CourseService {
 
@@ -90,7 +90,7 @@ public final class CourseService {
     }
 
     // View all available courses
-    public static void viewAvailableCourses( List<Course> availableCourses) {
+    public static void viewAvailableCourses( ArrayList<Course> availableCourses) {
         if (availableCourses.isEmpty()) {
             System.out.println("No courses available.");
             return;

@@ -101,6 +101,7 @@ public class AdminMenu {
         studentsMap.put(email, student);
         UsersMaps.put(email, student);
         System.out.println("Student account created successfully!");
+        waitForUser();
     }
 
     // Creates a new instructor account by gathering input and adding the instructor to the system.
@@ -115,6 +116,7 @@ public class AdminMenu {
         instructorsMap.put(email, instructor);
         UsersMaps.put(email, instructor);
         System.out.println("Instructor account created successfully!");
+        waitForUser();
     }
 
     // Creates a new course by gathering course details and adding it to the system.
@@ -126,6 +128,7 @@ public class AdminMenu {
         Course course = new Course(code, name);
         courses.add(course);
         System.out.println("Course added: " + code);
+        waitForUser();
     }
 
     // Creates a new room by gathering room details and adding it to the system.
@@ -138,6 +141,7 @@ public class AdminMenu {
         Room room = new Room(capacity, roomNumber, building);
         rooms.add(room);
         System.out.println("Room added: " + roomNumber);
+        waitForUser();
     }
 
     // Enrolls a selected student in a selected course using the CourseService.
@@ -146,6 +150,7 @@ public class AdminMenu {
         Student student = selectStudent();      
         CourseService.enrolStudent(course, student);
         System.out.println("Enrolled " + student.getName() + " in " + course.getCourseCode());
+        waitForUser();
     }
 
     // Drops a selected student from a selected course using the CourseService.
@@ -154,6 +159,7 @@ public class AdminMenu {
         Student student = selectStudent(course);   
         CourseService.dropStudent(course, student);
         System.out.println("Dropped " + student.getName() + " from " + course.getCourseCode());
+        waitForUser();
     }
 
     // Assigns a selected instructor to a selected course using the CourseService.
@@ -162,6 +168,7 @@ public class AdminMenu {
         Instructor instructor = selectInstructor();   
         CourseService.assignInstructor(course, instructor);
         System.out.println("Assigned " + instructor.getName() + " to " + course.getCourseCode());
+        waitForUser();
     }
 
     // Removes a selected instructor from a selected course using the CourseService.
@@ -169,6 +176,7 @@ public class AdminMenu {
         Course course = selectCourse();
         CourseService.removeInstructor(course);
         System.out.println("Dropped " + course.getInstructor().getName() + " from " + course.getCourseCode());
+        waitForUser();
     }
 
     // Schedules a room for a selected time slot using the Scheduler service.
@@ -176,6 +184,7 @@ public class AdminMenu {
         Room room = selectRoom();
         String timeSlot = InputHandler.getTimeSlot("Enter time slot (e.g., Mon 9-10): ");
         Scheduler.scheduleRoom(room, timeSlot);
+        waitForUser();
     }
 
     // Unreserves a room for a selected time slot using the Scheduler service.
@@ -183,12 +192,14 @@ public class AdminMenu {
         Room room = selectRoom();      
         String timeSlot = selectTimeSlot(room);
         Scheduler.unreserveRoom(room, timeSlot);
+        waitForUser();
     }
 
     // Views the schedule for a selected room using the Scheduler service.
     protected void viewRoomSchedule() {
         Room room = selectRoom();
         Scheduler.viewSchedule(room);
+        waitForUser();
     }
 
     // Sends a notification message to a selected student.
@@ -196,6 +207,7 @@ public class AdminMenu {
         Student student = selectStudent();
         String message = InputHandler.getStringInput("Enter notification message: ");
         NotificationService.notify(student, message);
+        waitForUser();
     }
     
     // Sends a notification message to all students enrolled in a selected course.
@@ -203,12 +215,14 @@ public class AdminMenu {
         Course course = selectCourse();
         String message = InputHandler.getStringInput("Enter announcement message: ");
         NotificationService.notifyCourseStudents(course, message);
+        waitForUser();
     } 
     
     // Sends a notification message to all users.
     protected void sendNotificationToAllUsersOnThePlatform() {
         String message = InputHandler.getStringInput("Enter announcement message: ");
         NotificationService.notifyAllUsers(message);
+        waitForUser();
     } 
     
     // Sends an Email message to a selected student.
@@ -217,6 +231,7 @@ public class AdminMenu {
         String subject = InputHandler.getStringInput("Enter  the message subject : ");
         String message = InputHandler.getStringInput("Enter the message: ");
         NotificationService.sendEmail(student, subject,  message);
+        waitForUser();
     }
     
     // Sends an Email message to a selected students course.
@@ -225,6 +240,7 @@ public class AdminMenu {
         String subject = InputHandler.getStringInput("Enter  the message subject : ");
         String message = InputHandler.getStringInput("Enter the message: ");
         NotificationService.sendEmailToCourseStudents(course, subject,  message);
+        waitForUser();
     }
     
     // Sends an Email message to all users .
@@ -232,6 +248,7 @@ public class AdminMenu {
         String subject = InputHandler.getStringInput("Enter  the message subject : ");
         String message = InputHandler.getStringInput("Enter the message: ");
         NotificationService.sendEmailToAllUsers( subject,  message);
+        waitForUser();
     }
 
     // Prompts the admin to select a student from the list and returns the selected student.

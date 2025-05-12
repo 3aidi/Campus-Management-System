@@ -12,10 +12,7 @@ public class StudentMenu extends AdminMenu {
 
     // Method to start the student menu and handle user choices
     public void start(Student student) {
-        if (student == null) {
-            System.out.println("Cannot proceed without selecting a student.");
-            return;
-        }
+    
 
         this.student = student;
 
@@ -38,26 +35,11 @@ public class StudentMenu extends AdminMenu {
             switch (choice) {
                 case 1 -> viewAvailableCourses();
                 case 2 -> getCourseDetails();
-                case 3 -> {
-                    submitAssignment();
-                    waitForUser();
-                }
-                case 4 -> {
-                    viewCourseAssignments();
-                    waitForUser();
-                }
-                case 5 -> {
-                    viewGpa();
-                    waitForUser();
-                }
-                case 6 -> {
-                    student.readMessages();
-                    waitForUser();
-                }
-                case 7 -> {
-                    student.viewProfile();
-                    waitForUser();
-                }
+                case 3 -> submitAssignment();
+                case 4 -> viewCourseAssignments();
+                case 5 -> viewGpa();
+                case 6 -> student.readMessages();
+                case 7 -> student.viewProfile();
                 case 8 -> {
                     System.out.println("Logging out...");
                     return;
@@ -70,12 +52,14 @@ public class StudentMenu extends AdminMenu {
      // Displays a list of available courses using the CourseService.
     protected void viewAvailableCourses() {
         CourseService.viewAvailableCourses(student.getEnrolledCourses());
+        waitForUser();
     }
 
     // Displays the details of a selected course.
     protected void getCourseDetails() {
         Course c = selectCourse(student);
         System.out.println(c.toString());
+        waitForUser();
     }
 
     // Submit an assignment solution
@@ -90,6 +74,7 @@ public class StudentMenu extends AdminMenu {
         String urlSubmission = InputHandler.getURLInput("Send the assignment file URL: ");
         CourseService.submitAssignment(course, student, assignment, urlSubmission);
         System.out.println("Assignment submitted successfully.");
+        waitForUser();
     }
 
     // View all assignments in a selected course
@@ -98,11 +83,13 @@ public class StudentMenu extends AdminMenu {
         if (course == null) return;
 
         CourseService.listAssignments(course);
+        waitForUser();
     }
 
     // View student GPA
     private void viewGpa() {
         System.out.println("Your GPA is: " + student.getGPA());
+        waitForUser();
     }
 
     // Select course from student's enrolled courses
