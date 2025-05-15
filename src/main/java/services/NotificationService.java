@@ -51,7 +51,7 @@ public class NotificationService {
     
     
     //send an email message for one user 
-    public static void sendEmail( Notifiable recipient , String subject, String messageText) {
+    public static void sendEmail( Person recipient , String subject, String messageText) {
         final String from = "elaidimoney@gmail.com"; 
         final String password = "tlkq arod dfzf wuhl"; // app-specific password (not your Gmail password)
 
@@ -109,7 +109,7 @@ public class NotificationService {
         }
 
         for (Person person : allUsers) {
-            sendEmail((Notifiable) person, subject, messageText);
+            sendEmail( person, subject, messageText);
         }
     }
 

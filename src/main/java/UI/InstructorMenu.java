@@ -108,7 +108,7 @@ public class InstructorMenu extends AdminMenu {
         waitForUser();
     }
 
-    @Override
+    
     protected void sendEmailToStudent() {
         Course course = selectCourse(inst);
         Student student = selectStudent(course);

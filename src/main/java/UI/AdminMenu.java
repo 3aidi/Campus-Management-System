@@ -15,7 +15,6 @@ import java.util.Scanner;
 public class AdminMenu {
     private static final Map<String, Student> studentsMap = new HashMap<>();
     private static final Map<String, Instructor> instructorsMap = new HashMap<>();
-    private static final Map<String, User> UsersMaps = new HashMap<>();
  
     private static final Map<String, String> AdminsMap = new HashMap<>();
     static {
@@ -24,7 +23,9 @@ public class AdminMenu {
         AdminsMap.put("rawan@ksiu.com", "rawan");
         AdminsMap.put("sandy@ksiu.com", "sandy");
     }
-
+    private static final Map<String, User> UsersMaps = new HashMap<>();
+    
+    
     private static final ArrayList<Course> courses = new ArrayList<>();
     private static final ArrayList<Room> rooms = new ArrayList<>();
 
@@ -53,7 +54,7 @@ public class AdminMenu {
             System.out.println("12. Send Notification to Student  on the platform");
             System.out.println("13. Send Notifications to All Students in Course on the platform");
             System.out.println("14. Send Notifications to All Users on the platform");
-            System.out.println("15. Send Email to student");
+            System.out.println("15. Send Email to User");
             System.out.println("16. Send Emails to All Students in Course ");
             System.out.println("17. Send Emails to All Users ");
 
@@ -76,7 +77,7 @@ public class AdminMenu {
                 case 12 -> sendNotificationToStudentOnThePlatform();
                 case 13 -> sendNotificationToCourseStudentsOnThePlatform();
                 case 14 -> sendNotificationToAllUsersOnThePlatform();
-                case 15 -> sendEmailToStudent();
+                case 15 -> sendEmailToUser();
                 case 16 -> sendEmailToCourseStudents();
                 case 17 -> sendEmailToAllUsers();
                 case 18 -> {
@@ -147,7 +148,11 @@ public class AdminMenu {
     // Enrolls a selected student in a selected course using the CourseService.
     protected void enrollStudent() {
         Course course = selectCourse();
+        if (course == null) return;
+        
         Student student = selectStudent();      
+        if (student == null) return;
+        
         CourseService.enrolStudent(course, student);
         System.out.println("Enrolled " + student.getName() + " in " + course.getCourseCode());
         waitForUser();
@@ -156,7 +161,11 @@ public class AdminMenu {
     // Drops a selected student from a selected course using the CourseService.
     protected void dropStudent() {     
         Course course = selectCourse();
+        if (course == null) return;
+        
         Student student = selectStudent(course);   
+        if (student == null) return;
+        
         CourseService.dropStudent(course, student);
         System.out.println("Dropped " + student.getName() + " from " + course.getCourseCode());
         waitForUser();
@@ -165,7 +174,11 @@ public class AdminMenu {
     // Assigns a selected instructor to a selected course using the CourseService.
     private void assignInstructor() {
         Course course = selectCourse();
+        if (course == null) return;
+        
         Instructor instructor = selectInstructor();   
+        if (instructor == null) return;
+        
         CourseService.assignInstructor(course, instructor);
         System.out.println("Assigned " + instructor.getName() + " to " + course.getCourseCode());
         waitForUser();
@@ -174,6 +187,14 @@ public class AdminMenu {
     // Removes a selected instructor from a selected course using the CourseService.
     private void dropInstructor() {
         Course course = selectCourse();
+        if (course == null) return;
+        
+        if (course.getInstructor() == null) {
+            System.out.println("No instructor assigned to this course.");
+            waitForUser();
+            return;
+        }
+        
         CourseService.removeInstructor(course);
         System.out.println("Dropped " + course.getInstructor().getName() + " from " + course.getCourseCode());
         waitForUser();
@@ -182,6 +203,8 @@ public class AdminMenu {
     // Schedules a room for a selected time slot using the Scheduler service.
     protected void scheduleRoom() {
         Room room = selectRoom();
+        if (room == null) return;
+        
         String timeSlot = InputHandler.getTimeSlot("Enter time slot (e.g., Mon 9-10): ");
         Scheduler.scheduleRoom(room, timeSlot);
         waitForUser();
@@ -190,7 +213,11 @@ public class AdminMenu {
     // Unreserves a room for a selected time slot using the Scheduler service.
     protected void unreserveRoom() {
         Room room = selectRoom();      
+        if (room == null) return;
+        
         String timeSlot = selectTimeSlot(room);
+        if (timeSlot == null) return;
+        
         Scheduler.unreserveRoom(room, timeSlot);
         waitForUser();
     }
@@ -198,6 +225,8 @@ public class AdminMenu {
     // Views the schedule for a selected room using the Scheduler service.
     protected void viewRoomSchedule() {
         Room room = selectRoom();
+        if (room == null) return;
+        
         Scheduler.viewSchedule(room);
         waitForUser();
     }
@@ -205,6 +234,8 @@ public class AdminMenu {
     // Sends a notification message to a selected student.
     protected void sendNotificationToStudentOnThePlatform() {
         Student student = selectStudent();
+        if (student == null) return;
+        
         String message = InputHandler.getStringInput("Enter notification message: ");
         NotificationService.notify(student, message);
         waitForUser();
@@ -213,6 +244,8 @@ public class AdminMenu {
     // Sends a notification message to all students enrolled in a selected course.
     protected void sendNotificationToCourseStudentsOnThePlatform() {
         Course course = selectCourse();
+        if (course == null) return;
+        
         String message = InputHandler.getStringInput("Enter announcement message: ");
         NotificationService.notifyCourseStudents(course, message);
         waitForUser();
@@ -226,20 +259,24 @@ public class AdminMenu {
     } 
     
     // Sends an Email message to a selected student.
-    protected void sendEmailToStudent() {
-        Student student = selectStudent();
-        String subject = InputHandler.getStringInput("Enter  the message subject : ");
+    protected void sendEmailToUser() {
+        Person user = selectUser();
+        if (user == null) return;
+        
+        String subject = InputHandler.getStringInput("Enter the message subject: ");
         String message = InputHandler.getStringInput("Enter the message: ");
-        NotificationService.sendEmail(student, subject,  message);
+        NotificationService.sendEmail(user, subject, message);
         waitForUser();
     }
     
     // Sends an Email message to a selected students course.
     protected void sendEmailToCourseStudents() {
         Course course = selectCourse();
-        String subject = InputHandler.getStringInput("Enter  the message subject : ");
+        if (course == null) return;
+        
+        String subject = InputHandler.getStringInput("Enter the message subject: ");
         String message = InputHandler.getStringInput("Enter the message: ");
-        NotificationService.sendEmailToCourseStudents(course, subject,  message);
+        NotificationService.sendEmailToCourseStudents(course, subject, message);
         waitForUser();
     }
     
@@ -427,4 +464,22 @@ public class AdminMenu {
         return AdminsMap;
     }
     
+    // Prompts the admin to select a user (student or instructor) and returns the selected user.
+    protected Person selectUser() {
+        System.out.println("\nSelect user type:");
+        System.out.println("1. Student");
+        System.out.println("2. Instructor");
+        
+        int userType = InputHandler.getIntInput("Enter choice: ");
+        
+        switch (userType) {
+            case 1:
+                return selectStudent();
+            case 2:
+                return selectInstructor();
+            default:
+                System.out.println("Invalid choice. Please try again.");
+                return selectUser();
+        }
+    }
 }

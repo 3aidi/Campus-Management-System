@@ -1,6 +1,7 @@
 package entities.people;
 
 public abstract class User {
+    
     private String email;
     private String password;
     
