@@ -1,11 +1,12 @@
 package entities;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
  * Represents an assignment with a title, description, and deadline.
  */
-public class Assignment {
+public class Assignment implements Serializable {
     private final String title;
     private final String description;
     private final LocalDate deadline;

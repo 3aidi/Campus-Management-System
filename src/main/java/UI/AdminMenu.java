@@ -11,11 +11,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.List; // Added for List type
 
 public class AdminMenu {
-    private static final Map<String, Student> studentsMap = new HashMap<>();
-    private static final Map<String, Instructor> instructorsMap = new HashMap<>();
- 
+    private static Map<String, Student> studentsMap = new HashMap<>(); // Keep it non-final to allow reassignment
+    private static Map<String, Instructor> instructorsMap = new HashMap<>(); // Keep it non-final to allow reassignment
+    private static ArrayList<Course> courses = new ArrayList<>(); // Keep it non-final to allow reassignment
+
     private static final Map<String, String> AdminsMap = new HashMap<>();
     static {
         AdminsMap.put("mahmoud@ksiu.com", "mahmoud");
@@ -23,11 +25,10 @@ public class AdminMenu {
         AdminsMap.put("rawan@ksiu.com", "rawan");
         AdminsMap.put("sandy@ksiu.com", "sandy");
     }
-    private static final Map<String, User> UsersMaps = new HashMap<>();
+    private static Map<String, User> UsersMaps = new HashMap<>(); // Made non-final
     
     
-    private static final ArrayList<Course> courses = new ArrayList<>();
-    private static final ArrayList<Room> rooms = new ArrayList<>();
+    private static ArrayList<Room> rooms = new ArrayList<>(); // Made non-final
 
     public void start() {
         while (true) {
@@ -454,9 +455,50 @@ public class AdminMenu {
         return studentsMap;
     }
 
+    public static void setStudentsMap(Map<String, Student> newStudentsMap) {
+        studentsMap = newStudentsMap;
+    }
+
     // Returns the map of all instructors.
     public static Map<String, Instructor> getInstructorsMap() {
         return instructorsMap;
+    }
+
+    public static void setInstructorsMap(Map<String, Instructor> newInstructorsMap) {
+        instructorsMap = newInstructorsMap;
+    }
+
+    // Returns the list of all courses.
+    public static ArrayList<Course> getCoursesList() { // Changed method name for clarity
+        return courses;
+    }
+
+    public static void setCoursesList(List<Course> newCourses) { // Changed parameter type and method name
+        if (newCourses instanceof ArrayList) {
+            courses = (ArrayList<Course>) newCourses;
+        } else {
+            courses = new ArrayList<>(newCourses);
+        }
+    }
+
+    public static Map<String, User> getUsersMaps() {
+        return UsersMaps;
+    }
+
+    public static void setUsersMaps(Map<String, User> newUsersMaps) {
+        UsersMaps = newUsersMaps;
+    }
+
+    public static ArrayList<Room> getRooms() {
+        return rooms;
+    }
+
+    public static void setRooms(List<Room> newRooms) {
+        if (newRooms instanceof ArrayList) {
+            rooms = (ArrayList<Room>) newRooms;
+        } else {
+            rooms = new ArrayList<>(newRooms);
+        }
     }
 
     // Returns the map of all admins.

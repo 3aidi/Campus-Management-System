@@ -1,11 +1,12 @@
 package entities;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
  * Represents a submission of an assignment by a student.
  */
-public class AssignmentSubmission {
+public class AssignmentSubmission implements Serializable {
     private final Assignment assignment;
     private final String urlSubmission;
     private final LocalDateTime submissionTime;  // Exact date and time of submission

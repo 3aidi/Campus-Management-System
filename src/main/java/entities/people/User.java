@@ -1,6 +1,8 @@
 package entities.people;
 
-public abstract class User {
+import java.io.Serializable;
+
+public abstract class User implements Serializable {
     
     private String email;
     private String password;
@@ -29,4 +31,4 @@ public abstract class User {
     }
 
     public abstract void viewProfile();
-} 
+}
