@@ -3,12 +3,13 @@ package entities;
 import entities.people.Student;
 import entities.people.Instructor;
 import java.util.ArrayList;
+import java.io.Serializable;
 
 /**
  * Represents a course offered in the system. It contains course details,
  * assignments, students, and instructor.
  */
-public class Course {
+public class Course implements Serializable {
 
     private String courseCode;
     private String courseName;
