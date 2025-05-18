@@ -1,7 +1,6 @@
 package UI;
 
 import utils.InputHandler;
-import entities.Assignment;
 import entities.Course;
 import entities.campus.Room;
 import entities.people.*;
@@ -11,12 +10,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
-import java.util.List; // Added for List type
+import java.util.List;
 
 public class AdminMenu {
-    private static Map<String, Student> studentsMap = new HashMap<>(); // Keep it non-final to allow reassignment
-    private static Map<String, Instructor> instructorsMap = new HashMap<>(); // Keep it non-final to allow reassignment
-    private static ArrayList<Course> courses = new ArrayList<>(); // Keep it non-final to allow reassignment
+    private static final String BORDER = "=".repeat(50);
+    private static final String MENU_BORDER = "=".repeat(30);
+    
+    private static Map<String, Student> studentsMap = new HashMap<>();
+    private static Map<String, Instructor> instructorsMap = new HashMap<>(); 
+    private static Map<String, User> UsersMaps = new HashMap<>(); 
+    private static ArrayList<Course> courses = new ArrayList<>(); 
+    private static ArrayList<Room> rooms = new ArrayList<>(); 
 
     private static final Map<String, String> AdminsMap = new HashMap<>();
     static {
@@ -25,43 +29,39 @@ public class AdminMenu {
         AdminsMap.put("rawan@ksiu.com", "rawan");
         AdminsMap.put("sandy@ksiu.com", "sandy");
     }
-    private static Map<String, User> UsersMaps = new HashMap<>(); // Made non-final
-    
-    
-    private static ArrayList<Room> rooms = new ArrayList<>(); // Made non-final
-
+      
     public void start() {
         while (true) {
-            String border = "=".repeat(30);
-            System.out.println(border);
-            System.out.println("  ADMIN MENU");
-            System.out.println(border);
+            System.out.println(MENU_BORDER);
+            System.out.println("  ADMINISTRATOR MENU");
+            System.out.println(MENU_BORDER);
+            
             System.out.println("User Management:");
-            System.out.println("1. Create Student Account");
-            System.out.println("2. Create Instructor Account");
-            System.out.println("3. Create New Course");
-            System.out.println("4. Add New Room");
-            System.out.println("5. Enroll Student in Course");
-            System.out.println("6. Drop Student from Course");
-            System.out.println("7. Assign Instructor to Course");
-            System.out.println("8. Remove Instructor from Course");
+            System.out.println("1.  Create Student Account");
+            System.out.println("2.  Create Instructor Account");
+            System.out.println("3.  Create New Course");
+            System.out.println("4.  Add New Room");
+            System.out.println("5.  Enroll Student in Course");
+            System.out.println("6.  Drop Student from Course");
+            System.out.println("7.  Assign Instructor to Course");
+            System.out.println("8.  Remove Instructor from Course");
 
             System.out.println("\nRoom Management:");
-            System.out.println("9. Reserve Room");
+            System.out.println("9.  Reserve Room");
             System.out.println("10. Cancel Room Reservation");
             System.out.println("11. View Room Schedule");
 
             System.out.println("\nNotifications:");
-            System.out.println("12. Send Notification to Student  on the platform");
-            System.out.println("13. Send Notifications to All Students in Course on the platform");
-            System.out.println("14. Send Notifications to All Users on the platform");
+            System.out.println("12. Send Notification to Student");
+            System.out.println("13. Send Notifications to Course Students");
+            System.out.println("14. Send Notifications to All Users");
             System.out.println("15. Send Email to User");
-            System.out.println("16. Send Emails to All Students in Course ");
-            System.out.println("17. Send Emails to All Users ");
+            System.out.println("16. Send Emails to Course Students");
+            System.out.println("17. Send Emails to All Users");
+            System.out.println("18. View Platform Statistics");
+            System.out.println("19. Logout");
 
-            System.out.println("\n18. Logout");
-
-            int choice = InputHandler.getIntInput("Enter your choice: ");
+            int choice = InputHandler.getIntInputAsInt("Enter your choice: ");
 
             switch (choice) {
                 case 1 -> createStudentAccount();
@@ -81,11 +81,18 @@ public class AdminMenu {
                 case 15 -> sendEmailToUser();
                 case 16 -> sendEmailToCourseStudents();
                 case 17 -> sendEmailToAllUsers();
-                case 18 -> {
-                    System.out.println("Logging out...");
+                case 18 -> showPlatformStatistics();
+                case 19 -> {
+                    System.out.println(BORDER);
+                    System.out.println("LOGGING OUT");
+                    System.out.println(BORDER);
                     return;
                 }
-                default -> System.out.println("Invalid choice. Please try again.");
+                default -> {
+                    System.out.println(BORDER);
+                    System.out.println("Error: Invalid selection. Please try again.");
+                    System.out.println(BORDER);
+                }
             }
         }
     }
@@ -100,12 +107,8 @@ public class AdminMenu {
         String password = InputHandler.getStringInput("Enter password : ");
         
         Student student = new Student(id, name, email, password, level);
-
-
         studentsMap.put(email, student);
-
         UsersMaps.put(email, student);
-        
         System.out.println("Student account created successfully!");
         waitForUser();
     }
@@ -127,26 +130,26 @@ public class AdminMenu {
     
     // Creates a new course by gathering course details and adding it to the system.
     private void addCourse() {
-        System.out.println("\nCreate Course");
+        System.out.println("\nCreate New Course");
         String name = InputHandler.getStringInput("Enter course name: ");
         String code = InputHandler.getStringInput("Enter course code: ");
         
         Course course = new Course(code, name);
         courses.add(course);
-        System.out.println("Course added: " + name);
+        System.out.println("Course successfully added: " + name);
         waitForUser();
     }
 
     // Creates a new room by gathering room details and adding it to the system.
     private void addRoom() {
-        System.out.println("\nCreate Room");
+        System.out.println("\nCreate New Room");
         String building = InputHandler.getNameInput("Enter building name: ");
-        String roomNumber = InputHandler.getIdInput("Enter room number: ");
+        String roomNumber = InputHandler.getIntInputAsString("Enter room number: ");
         int capacity = InputHandler.getCapacity("Enter room capacity: ");
         
         Room room = new Room(capacity, roomNumber, building);
         rooms.add(room);
-        System.out.println("Room added: " + roomNumber + " in " + building);
+        System.out.println("Room successfully added: " + roomNumber + " in " + building);
         waitForUser();
     }
 
@@ -159,7 +162,7 @@ public class AdminMenu {
         if (student == null) return;
         
         CourseService.enrolStudent(course, student);
-        System.out.println( student.getName() + " is Enrolled  in " + course.getCourseName());
+        System.out.println(student.getName() + " has been successfully enrolled in " + course.getCourseName());
         waitForUser();
     }
 
@@ -172,7 +175,7 @@ public class AdminMenu {
         if (student == null) return;
         
         CourseService.dropStudent(course, student);
-        System.out.println("Dropped " + student.getName() + " from " + course.getCourseCode());
+        System.out.println(student.getName() + " has been successfully removed from " + course.getCourseName());
         waitForUser();
     }
 
@@ -185,7 +188,7 @@ public class AdminMenu {
         if (instructor == null) return;
         
         CourseService.assignInstructor(course, instructor);
-        System.out.println("Assigned " + instructor.getName() + " to " + course.getCourseCode());
+        System.out.println("Assigned " + instructor.getName() + " to " + course.getCourseName());
         waitForUser();
     }
 
@@ -201,7 +204,7 @@ public class AdminMenu {
         }
         
         CourseService.removeInstructor(course);
-        System.out.println("Dropped " + course.getInstructor().getName() + " from " + course.getCourseCode());
+        System.out.println("Instructor " + course.getInstructor().getName() + " removed from " + course.getCourseName());
         waitForUser();
     }
 
@@ -293,10 +296,126 @@ public class AdminMenu {
         waitForUser();
     }
 
+    // Displays platform statistics
+    private void showPlatformStatistics() {
+        while (true) {
+            System.out.println(BORDER);
+            System.out.println("  PLATFORM STATISTICS");
+            System.out.println(BORDER);
+            System.out.println("1. View All Students");
+            System.out.println("2. View All Instructors");
+            System.out.println("3. Return to Main Menu");
+            System.out.println(BORDER);
+
+            int choice = InputHandler.getIntInputAsInt("Enter your choice: ");
+
+            switch (choice) {
+                case 1 -> displayStudentStatistics();
+                case 2 -> displayInstructorStatistics();
+                case 3 -> {
+                    return;
+                }
+                default -> {
+                    System.out.println(BORDER);
+                    System.out.println("Error: Invalid selection. Please try again.");
+                    System.out.println(BORDER);
+                }
+            }
+        }
+    }
+
+    // Displays statistics for all students
+    private void displayStudentStatistics() {
+        System.out.println(BORDER);
+        System.out.println("  STUDENT STATISTICS");
+        System.out.println(BORDER);
+        
+        if (studentsMap.isEmpty()) {
+            System.out.println("No students are currently registered in the system.");
+            System.out.println(BORDER);
+            waitForUser();
+            return;
+        }
+
+        System.out.printf("Total Number of Students: %d%n", studentsMap.size());
+        System.out.println(BORDER);
+        
+        // Print header
+        System.out.printf("%-10s | %-20s | %-25s | %-8s | %-6s | %-15s%n",
+            "ID", "Name", "Email", "Level", "GPA", "Courses");
+        System.out.println(BORDER);
+
+        // Print student data in rows
+        for (Student student : studentsMap.values()) {
+            System.out.printf("%-10s | %-20s | %-25s | %-8d | %-6.2f | %-15d%n",
+                student.getId(),
+                student.getName(),
+                student.getEmail(),
+                student.getLevel(),
+                student.getGPA(),
+                student.getEnrolledCourses().size());
+        }
+        System.out.println(BORDER);
+        waitForUser();
+    }
+
+    // Displays statistics for all instructors
+    private void displayInstructorStatistics() {
+        System.out.println(BORDER);
+        System.out.println("  INSTRUCTOR STATISTICS");
+        System.out.println(BORDER);
+        
+        if (instructorsMap.isEmpty()) {
+            System.out.println("No instructors are currently registered in the system.");
+            System.out.println(BORDER);
+            waitForUser();
+            return;
+        }
+
+        System.out.printf("Total Number of Instructors: %d%n", instructorsMap.size());
+        System.out.println(BORDER);
+        
+        // Print header
+        System.out.printf("%-10s | %-20s | %-25s | %-15s%n",
+            "ID", "Name", "Email", "Courses");
+        System.out.println(BORDER);
+
+        // Print instructor data in rows
+        for (Instructor instructor : instructorsMap.values()) {
+            System.out.printf("%-10s | %-20s | %-25s | %-15d%n",
+                instructor.getId(),
+                instructor.getName(),
+                instructor.getEmail(),
+                instructor.getTeachingCourses().size());
+        }
+        System.out.println(BORDER);
+        waitForUser();
+    }
+
+
+    // Prompts the admin to select a user (student or instructor) and returns the selected user.
+    protected Person selectUser() {
+        System.out.println("\nSelect user type:");
+        System.out.println("1. Student");
+        System.out.println("2. Instructor");
+        
+        int userType = InputHandler.getIntInputAsInt("Enter choice: ");
+        
+        switch (userType) {
+            case 1:
+                return selectStudent();
+            case 2:
+                return selectInstructor();
+            default:
+                System.out.println("Invalid choice. Please try again.");
+                return selectUser();
+        }
+    }
+
     // Prompts the admin to select a student from the global list and returns the selected student.
     protected Student selectStudent() {
         if (studentsMap.isEmpty()) {
-            System.out.println("No students available.");
+            System.out.println("No students are currently available.");
             return null;
         }
 
@@ -309,7 +428,7 @@ public class AdminMenu {
 
         int choice = -1;
         while (choice < 1 || choice > studentList.size()) {
-            choice = InputHandler.getIntInput("Enter choice: ");
+            choice = InputHandler.getIntInputAsInt("Enter choice: ");
             if (choice < 1 || choice > studentList.size()) {
                 System.out.println("Invalid choice. Please try again.");
             }
@@ -322,7 +441,7 @@ public class AdminMenu {
     // Prompts the admin to select a student from a course  and returns the selected student.
     protected Student selectStudent(Course course) {
            if (course.getStudents().isEmpty()) {
-               System.out.println("No students available.");
+               System.out.println("No students are currently available.");
                return null;
            }
            System.out.println("Select a student:");
@@ -332,7 +451,7 @@ public class AdminMenu {
            
            int choice = -1;
            while (choice < 1 || choice > course.getStudents().size()){
-               choice = InputHandler.getIntInput("Enter choice: ");
+               choice = InputHandler.getIntInputAsInt("Enter choice: ");
                if (choice < 1 || choice > course.getStudents().size()){
                     System.out.println("Invalid choice. Please try again.");
                }
@@ -343,7 +462,7 @@ public class AdminMenu {
     // Prompts the admin to select an instructor from the list and returns the selected instructor.
    private Instructor selectInstructor() {
         if (instructorsMap.isEmpty()) {
-            System.out.println("No instructors available.");
+            System.out.println("No instructors are currently available.");
             return null;
         }
 
@@ -356,7 +475,7 @@ public class AdminMenu {
 
         int choice = -1;
         while (choice < 1 || choice > instructorList.size()) {
-            choice = InputHandler.getIntInput("Enter choice: ");
+            choice = InputHandler.getIntInputAsInt("Enter choice: ");
             if (choice < 1 || choice > instructorList.size()) {
                 System.out.println("Invalid choice. Please try again.");
             }
@@ -369,7 +488,7 @@ public class AdminMenu {
     // Prompts the admin to select a course from the list and returns the selected course.
     private Course selectCourse() {
         if (courses.isEmpty()) {
-            System.out.println("No courses available.");
+            System.out.println("No courses are currently available.");
             return null;
         }
         int choice = -1;
@@ -378,7 +497,7 @@ public class AdminMenu {
             for (int i = 0; i < courses.size(); i++) {
                 System.out.println((i + 1) + ". " + courses.get(i).getCourseCode());
             }
-            choice = InputHandler.getIntInput("Enter choice: ");
+                choice = InputHandler.getIntInputAsInt("Enter choice: ");
             if (choice < 1 || choice > courses.size()) {
                 System.out.println("Invalid choice. Please try again.");
             }
@@ -389,7 +508,7 @@ public class AdminMenu {
     // Prompts the admin to select a room from the list and returns the selected room.
     private Room selectRoom() {
         if (rooms.isEmpty()) {
-            System.out.println("No rooms available.");
+            System.out.println("No rooms are currently available.");
             return null;
         }
         int choice = -1;
@@ -398,39 +517,19 @@ public class AdminMenu {
             for (int i = 0; i < rooms.size(); i++) {
                 System.out.println((i + 1) + ". Room " + rooms.get(i).getRoomNumber());
             }
-            choice = InputHandler.getIntInput("Enter choice: ");
+            choice = InputHandler.getIntInputAsInt("Enter choice: ");
             if (choice < 1 || choice > rooms.size()) {
                 System.out.println("Invalid choice. Please try again.");
             }
         }
         return rooms.get(choice - 1);
     }
-
-    // Prompts the admin to select an assignment from a selected course and returns the selected assignment.
-    protected Assignment selectAssignment(Course course) {
-        if (course.getAssignments().isEmpty()) {
-            System.out.println("No assignments available for this course.");
-            return null;
-        }
-        int choice = -1;
-        while (choice < 1 || choice > course.getAssignments().size()) {
-            System.out.println("Select an assignment:");
-            for (int i = 0; i < course.getAssignments().size(); i++) {
-                System.out.println((i + 1) + ". " + course.getAssignments().get(i).getTitle());
-            }
-            choice = InputHandler.getIntInput("Enter choice: ");
-            if (choice < 1 || choice > course.getAssignments().size()) {
-                System.out.println("Invalid choice. Please try again.");
-            }
-        }
-        return course.getAssignments().get(choice - 1);
-    }
     
     
-    // Prompts the admin to select an time slot from a selected room booked time slots and returns the selected time slot.
+    // Prompts the admin to select an time slot from a selected room booked time slots and returns the selected time slot to unreserve the room.
     private String selectTimeSlot(Room room) {
         if (room.getBookedSlots().isEmpty()) {
-            System.out.println("No booked slots available for this room.");
+            System.out.println("No booked time slots are available for this room.");
             return null;
         }
         int choice = -1;
@@ -439,7 +538,7 @@ public class AdminMenu {
             for (int i = 0; i < room.getBookedSlots().size(); i++) {
                 System.out.println((i + 1) + ". " + room.getBookedSlots().get(i));
             }
-            choice = InputHandler.getIntInput("Enter choice: ");
+            choice = InputHandler.getIntInputAsInt("Enter choice: ");
             if (choice < 1 || choice > room.getBookedSlots().size()) {
                 System.out.println("Invalid choice. Please try again.");
             }
@@ -449,9 +548,9 @@ public class AdminMenu {
     
     //Ask user to Press Enter to continue
     protected void waitForUser() {
-        System.out.print("Press Enter to continue...");
-        Scanner in = new Scanner (System.in);
-        String key = in.nextLine();
+        System.out.println("\nPress Enter to continue...");
+        Scanner in = new Scanner(System.in);
+        in.nextLine();
     }
 
     // Returns the map of all students.
@@ -510,22 +609,5 @@ public class AdminMenu {
         return AdminsMap;
     }
     
-    // Prompts the admin to select a user (student or instructor) and returns the selected user.
-    protected Person selectUser() {
-        System.out.println("\nSelect user type:");
-        System.out.println("1. Student");
-        System.out.println("2. Instructor");
-        
-        int userType = InputHandler.getIntInput("Enter choice: ");
-        
-        switch (userType) {
-            case 1:
-                return selectStudent();
-            case 2:
-                return selectInstructor();
-            default:
-                System.out.println("Invalid choice. Please try again.");
-                return selectUser();
-        }
-    }
+    
 }

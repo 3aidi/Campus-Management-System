@@ -1,34 +1,79 @@
 package utils;
 
-import entities.people.Instructor;
-import entities.people.Student;
-import entities.people.User;
-
+import entities.people.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
 
-public abstract class InputValidator {
+public  class InputValidator {
+
+    private InputValidator() {}
 
     // Checks if a string is valid (not null or empty)
     public static boolean isValidString(String input) {
         if (input == null || input.trim().isEmpty()) {
-            System.out.println("Invalid input: Value cannot be null or empty.");
+            System.out.println("Invalid input: The value cannot be empty or null.");
             return false;
         }
         return true;
     }
 
     // Checks if a string contains only numbers (0-9)
-    public static boolean isNumbersOnly(String input) {
+    public static boolean isNumeric(String input) {
         if (!isValidString(input)) {
             return false;
         }
         if (!input.matches("\\d+")) {
-            System.out.println("Invalid input: Must contain only numbers (0-9).");
+            System.out.println("Invalid input: The value must contain only numeric digits (0-9).");
             return false;
         }
         return true;
+    }
+
+    // Validates if the login email has a correct format 
+    public static boolean isValidEmail(String email) {
+        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+        if (!email.matches(emailRegex)) {
+            System.out.println("Invalid email format. Please use the format: user@example.com");
+            return false;
+        }
+        return true;
+    }
+
+    // Validates if the email that admin set for each member has a correct format and is unique
+    public static  boolean isUniqueEmail(String email, Map<String, User> UsersMaps) {
+        if (UsersMaps.containsKey(email)) {
+            System.out.println("This email address is already registered. Please use a different email address.");
+            return false;
+        }
+        return true;
+    }
+
+
+    // Checks if a string contains only letters and spaces TO USE FOR NAMES 
+    public static boolean isLettersOnly(String input) {
+        if (!isValidString(input)) {
+            return false;
+        }
+        if (!input.matches("[a-zA-Z\\s]+")) {
+            System.out.println("Invalid input: The value must contain only alphabetic characters (a-z, A-Z) and spaces.");
+            return false;
+        }
+        return true;
+    }
+
+    // Checks if a student or instructor ID already exists in the list of users
+    public static  boolean isDuplicateID(String id, Map<String, User> UsersMaps) {
+        for (User user : UsersMaps.values()) {
+            if (user instanceof Student student && student.getId().equals(id)) {
+                System.out.println("A student with this ID already exists in the system. Please enter a different ID.");
+                return true;
+            } else if (user instanceof Instructor instructor && instructor.getId().equals(id)) {
+                System.out.println("An instructor with this ID already exists in the system. Please enter a different ID.");
+                return true;
+            }
+        }
+        return false;
     }
 
     // Validates if the GPA is between 0.0 and 4.0
@@ -41,52 +86,21 @@ public abstract class InputValidator {
             if (gpa >= 0.0 && gpa <= 4.0) {
                 return true;
             } else {
-                System.out.println("Invalid input: GPA must be between 0.0 and 4.0.");
+                System.out.println("Invalid input: GPA must be within the range of 0.0 to 4.0.");
                 return false;
             }
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input: GPA must be a number.");
+            System.out.println("Invalid input: Please enter a valid numeric GPA (e.g., 3.5).");
             return false;
         }
-    }
-
-    // Checks if a string contains only letters and spaces TO USE FOR NAMES 
-    public static boolean isLettersOnly(String input) {
-        if (!isValidString(input)) {
-            return false;
-        }
-        if (!input.matches("[a-zA-Z\\s]+")) {
-            System.out.println("Invalid input: Must contain only letters (a-z, A-Z) and spaces.");
-            return false;
-        }
-        return true;
-    }
-
-    // Validates if the login email has a correct format 
-    public static boolean isValidEmail(String email) {
-        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-        if (!email.matches(emailRegex)) {
-            System.out.println("Invalid email format. Example: user@example.com");
-            return false;
-        }
-        return true;
-    }
-
-    // Validates if the email that admin set for each member has a correct format and is unique
-    public static  boolean isUniqueEmail(String email, Map<String, User> UsersMaps) {
-        if (UsersMaps.containsKey(email)) {
-            System.out.println("This email is already registered. Please use a different email.");
-            return false;
-        }
-        return true;
-    }
+    } 
 
     // Validates if the student level is between 1 and 7
     public static boolean isValidStudentLevel(int level) {
         if (level >= 1 && level <= 7) {
             return true;
         }
-        System.out.println("Invalid student level. Must be between 1 and 7.");
+        System.out.println("Invalid student level. The level must be between 1 and 7.");
         return false;
     }
 
@@ -94,7 +108,7 @@ public abstract class InputValidator {
     public static boolean isValidCapacity(int capacity) {
         int minCapacity = 1;
         if (capacity < minCapacity) {
-            System.out.println("Invalid capacity. Must be more than " + minCapacity + ".");
+            System.out.println("Invalid capacity. The minimum capacity must be greater than " + minCapacity + ".");
             return false;
         }
         return true;
@@ -151,17 +165,5 @@ public abstract class InputValidator {
         return true;
     }
 
-    // Checks if a student or instructor ID already exists in the list of users
-    public static  boolean isDuplicateID(String id, Map<String, User> UsersMaps) {
-        for (User user : UsersMaps.values()) {
-            if (user instanceof Student student && student.getId().equals(id)) {
-                System.out.println("A student with this ID already exists. Please enter a different ID.");
-                return true;
-            } else if (user instanceof Instructor instructor && instructor.getId().equals(id)) {
-                System.out.println("An instructor with this ID already exists. Please enter a different ID.");
-                return true;
-            }
-        }
-        return false;
-    }
+
 }

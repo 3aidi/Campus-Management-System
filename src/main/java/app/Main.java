@@ -1,16 +1,12 @@
 package app;
 
-import UI.AdminMenu;
-import UI.InstructorMenu;
-import UI.StudentMenu;
-import utils.InputHandler;
+import java.io.*;
+import UI.*;
+import entities.people.*;
 import entities.Course;
 import entities.campus.Room; 
-import entities.people.Instructor;
-import entities.people.Student;
-import entities.people.User; 
+import utils.InputHandler;
 
-import java.io.*;
 import java.util.ArrayList; 
 import java.util.HashMap;
 import java.util.List;
@@ -51,7 +47,7 @@ public class Main {
             System.out.println("1. Login");
             System.out.println("2. Exit");
 
-            int choice = InputHandler.getIntInput("Enter your choice: ");
+            int choice = InputHandler.getIntInputAsInt("Enter your choice: ");
 
             switch (choice) {
                 case 1: {

@@ -28,8 +28,8 @@ public class Student extends Person implements Notifiable {
 
     // Academic level of the student (e.g., 1 = First Year)
     private int level;
+    String[] levelNames = { "", "First Year", "Second Year", "Third Year", "Fourth Year", "Fifth Year", "Sixth Year", "Seventh Year" };
 
-    // Constructor: Creates a student with the specified ID, name, email, and academic level
     public Student(String id, String name, String email, String password, int level) {
         super(id, name, email, password);
         this.level = level;
@@ -94,13 +94,13 @@ public class Student extends Person implements Notifiable {
 
     @Override
     public void viewProfile() {
-        System.out.println("Student Profile:");
-        System.out.println("ID: " + getId());
-        System.out.println("Name: " + getName());
-        System.out.println("Email: " + getEmail());
-        System.out.println("Level: " + level);
-        System.out.println("GPA: " + String.format("%.2f", GPA));
-        System.out.println("Enrolled Courses: " + enrolledCourses.size());
+        System.out.println("Student Profile Information:");
+        System.out.println("Student ID: " + getId());
+        System.out.println("Full Name: " + getName());
+        System.out.println("Email Address: " + getEmail());
+        System.out.println("Academic Level: " + levelNames[level]);
+        System.out.println("Current GPA: " + String.format("%.2f", GPA));
+        System.out.println("Enrolled Courses: " + (enrolledCourses.isEmpty() ? "no enrolled courses yet" : enrolledCourses));
     }
 
     @Override
@@ -113,25 +113,11 @@ public class Student extends Person implements Notifiable {
     @Override
     public void readMessages() {
         if (messages.isEmpty()) {
-            System.out.println("No messages.");
+            System.out.println("No messages are currently available.");
         } else {
             System.out.println("Messages for " + getName() + ":");
             messages.forEach(System.out::println);
         }
     }
 
-    // ------------------ String Representation ------------------
-
-    @Override
-    public String toString() {
-        String[] levelNames = {
-            "", "First Year", "Second Year", "Third Year",
-            "Fourth Year", "Fifth Year", "Sixth Year", "Seventh Year"
-        };
-
-        return "Student with " + super.toString() +
-               "\n| Level: " + levelNames[level] +
-               "\n| GPA: " + String.format("%.2f", GPA) +
-               "\n| Courses: " + (enrolledCourses.isEmpty() ? "no enrolled courses yet" : enrolledCourses);
-    }
 }

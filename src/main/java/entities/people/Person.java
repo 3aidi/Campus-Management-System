@@ -39,19 +39,9 @@ public abstract class Person extends User {
         this.name = name;
     }
 
-    // ------------------ Abstract Behavior ------------------
-
-    /**
-     * Abstract method to be implemented by subclasses to display the profile details of the person.
-     * This enforces that each subclass provides its own version of viewing a profile.
-     */
     @Override
     public abstract void viewProfile();
 
-    // ------------------ String Representation ------------------
 
-    @Override
-    public String toString() {
-        return "name=" + name + "\n| id=" + id + "\n| email=" + getEmail();
-    }
+
 }

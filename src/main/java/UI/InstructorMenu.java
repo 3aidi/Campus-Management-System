@@ -19,27 +19,27 @@ public class InstructorMenu extends AdminMenu {
         while (true) {
             String border = "=".repeat(20);
             System.out.println(border);
-            System.out.println(String.format("  HI %s", inst.getName()));
+            System.out.printf("  WELCOME %s", inst.getName());
             System.out.println(border);
 
             // Display menu options
             System.out.println("1. Enroll Student in Your Course");
-            System.out.println("2. Drop Student from Your Course");
+            System.out.println("2. Remove Student from Your Course");
             System.out.println("3. Create New Assignment");
-            System.out.println("4. View All Assignment Submissions");
+            System.out.println("4. View Assignment Submissions");
             System.out.println("5. Assign Student GPA");
-            System.out.println("6. View Your Course Details");
+            System.out.println("6. View Your Courses Details");
             System.out.println("7. Reserve Room");
             System.out.println("8. Cancel Room Reservation");
-            System.out.println(  "9. View Your Messages (" + inst.getMessages().size() + " messages)");
-            System.out.println("10. Send Notification to Student on the platform");
-            System.out.println("11. Send Notification to All Students in Course on the platform");
+            System.out.println("9. View Messages (" + inst.getMessages().size() + " unread)");
+            System.out.println("10. Send Notification to Student on the Platform");
+            System.out.println("11. Send Notification to All Students in Course on the Platform");
             System.out.println("12. Send Email to Student");
             System.out.println("13. Send Email to All Students in Course");
-            System.out.println("14. View Profile");
+            System.out.println("14. View Profile Information");
             System.out.println("15. Log Out");
 
-            int choice = InputHandler.getIntInput("Enter your choice: ");
+            int choice = InputHandler.getIntInputAsInt("Enter your choice: ");
 
             switch (choice) {
                 case 1 -> enrollStudent();
@@ -153,8 +153,9 @@ public class InstructorMenu extends AdminMenu {
     }
 
     private void getCoursesDetails() {
-        Course course = selectCourse(inst);
-        System.out.println(course);
+        for (Course course : inst.getTeachingCourses()) {
+            System.out.println(course);
+        }
         waitForUser();
     }
 
@@ -167,18 +168,18 @@ public class InstructorMenu extends AdminMenu {
     // Prompts the instructor  to select a course that a specific he is teaching and returns the selected course.
     private  Course selectCourse(Instructor inst) {
         if (inst.getTeachingCourses().isEmpty()) {
-            System.out.println("No courses available for this instructor.");
+            System.out.println("No courses are currently assigned to this instructor.");
             return null ;
         }
         int choice = -1;
         while (choice < 1 || choice > inst.getTeachingCourses().size()) {
-            System.out.println("Select one of your courses:");
+            System.out.println("Select one of your assigned courses:");
             for (int i = 0; i < inst.getTeachingCourses().size(); i++) {
                 System.out.println((i + 1) + ". " + inst.getTeachingCourses().get(i).getCourseCode());
             }
-            choice = InputHandler.getIntInput("Enter choice: ");
+            choice = InputHandler.getIntInputAsInt("Enter choice: ");
             if (choice < 1 || choice > inst.getTeachingCourses().size()) {
-                System.out.println("Invalid choice. Please try again.");
+                System.out.println("Invalid selection. Please try again.");
             }
         }
         return inst.getTeachingCourses().get(choice - 1);

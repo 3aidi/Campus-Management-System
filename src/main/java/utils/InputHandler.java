@@ -5,8 +5,11 @@ import java.util.Scanner;
 import java.time.LocalDate;
 import java.util.Map;
 
-public abstract class InputHandler {
+public  class InputHandler {
+    
     private static final Scanner scanner = new Scanner(System.in);
+
+    private InputHandler() {}
 
     public static String getStringInput(String prompt) {
         while (true) {
@@ -18,41 +21,20 @@ public abstract class InputHandler {
         }
     }
 
-    public static int getIntInput(String prompt) {
+    public static String getIntInputAsString(String prompt) {
         while (true) {
-            try {
-                System.out.print(prompt);
-                String input = scanner.nextLine().trim();
+            String input = getStringInput(prompt);
+            if (InputValidator.isNumeric(input)) {
+                return input;
+            }
+        }
+    }
+
+    public static int getIntInputAsInt(String prompt) {
+        while (true) {
+            String input = getStringInput(prompt);
+            if (InputValidator.isNumeric(input)) {
                 return Integer.parseInt(input);
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input: Please enter a valid number.");
-            }
-        }
-    }
-
-    public static String getIdInput(String prompt) {
-        while (true) {
-            String input = getStringInput(prompt);
-            if (InputValidator.isNumbersOnly(input)) {
-                return input;
-            }
-        }
-    }
-
-    public static  String getUniqueIdInput(String prompt, Map<String, User> UsersMaps) {
-        while (true) {
-            String id = getIdInput(prompt);
-            if (!InputValidator.isDuplicateID(id, UsersMaps)) {
-                return id;
-            }
-        }
-    }
-
-    public static String getGpaInput(String prompt) {
-        while (true) {
-            String input = getStringInput(prompt);
-            if (InputValidator.isValidGpa(input)) {
-                return input;
             }
         }
     }
@@ -66,6 +48,16 @@ public abstract class InputHandler {
         }
     }
 
+    public static  String getUniqueIdInput(String prompt, Map<String, User> UsersMaps) {
+        while (true) {
+            String id = getIntInputAsString(prompt);
+            if (!InputValidator.isDuplicateID(id, UsersMaps)) {
+                return id;
+            }
+        }
+    }
+
+    // we keep this for login proccess 
     public static String getEmailInput(String prompt) {
         while (true) {
             String input = getStringInput(prompt);
@@ -86,16 +78,27 @@ public abstract class InputHandler {
 
     public static int getStudentLevel(String prompt) {
         while (true) {
-            int level = getIntInput(prompt);
+            int level = getIntInputAsInt(prompt);
             if (InputValidator.isValidStudentLevel(level)) {
                 return level;
             }
         }
     }
 
+    
+    public static String getGpaInput(String prompt) {
+        while (true) {
+            String input = getStringInput(prompt);
+            if (InputValidator.isValidGpa(input)) {
+                return input;
+            }
+        }
+    }
+
+
     public static int getCapacity(String prompt) {
         while (true) {
-            int capacity = getIntInput(prompt);
+            int capacity = getIntInputAsInt(prompt) ;
             if (InputValidator.isValidCapacity(capacity)) {
                 return capacity;
             }

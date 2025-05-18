@@ -78,8 +78,17 @@ public class Course implements Serializable {
     // Returns a string representation of the course with its details
     @Override
     public String toString() {
-        return "Course Code: " + courseCode + ", Course Name: " + courseName +
-               ", Instructor: " + instructor.getName() +
-               ", Students: " + students.size();
+        String border = "=".repeat(50);
+        System.out.println(border);
+        System.out.printf("%-10s | %-20s | %-25s | %-15s%n",
+            "Code", "Name", "Instructor", "Students");
+        System.out.println(border);
+        System.out.printf("%-10s | %-20s | %-25s | %-10d%n",
+            courseCode,
+            courseName,
+            instructor != null ? instructor.getName() : "Unassigned",
+            students.size());
+        System.out.println(border);
+        return courseCode + " - " + courseName;
     }
 }
