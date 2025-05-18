@@ -1,7 +1,8 @@
 package entities.campus;
 
+import java.io.Serializable;
 
-public abstract class CampusResource {
+public abstract class CampusResource implements Serializable {
 
     // Maximum number of people that can use this resource at one time
     private final int capacity;
