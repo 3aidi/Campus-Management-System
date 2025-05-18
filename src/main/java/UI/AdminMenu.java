@@ -99,8 +99,12 @@ public class AdminMenu {
         String password = InputHandler.getStringInput("Enter password : ");
         
         Student student = new Student(id, name, email, password, level);
+
+
         studentsMap.put(email, student);
+
         UsersMaps.put(email, student);
+        
         System.out.println("Student account created successfully!");
         waitForUser();
     }
@@ -119,7 +123,7 @@ public class AdminMenu {
         System.out.println("Instructor account created successfully!");
         waitForUser();
     }
-
+    
     // Creates a new course by gathering course details and adding it to the system.
     private void addCourse() {
         System.out.println("\nCreate Course");
@@ -128,20 +132,20 @@ public class AdminMenu {
         
         Course course = new Course(code, name);
         courses.add(course);
-        System.out.println("Course added: " + code);
+        System.out.println("Course added: " + name);
         waitForUser();
     }
 
     // Creates a new room by gathering room details and adding it to the system.
     private void addRoom() {
         System.out.println("\nCreate Room");
-        String building = InputHandler.getNameInput("Enter building: ");
+        String building = InputHandler.getNameInput("Enter building name: ");
         String roomNumber = InputHandler.getIdInput("Enter room number: ");
         int capacity = InputHandler.getCapacity("Enter room capacity: ");
         
         Room room = new Room(capacity, roomNumber, building);
         rooms.add(room);
-        System.out.println("Room added: " + roomNumber);
+        System.out.println("Room added: " + roomNumber + " in " + building);
         waitForUser();
     }
 
@@ -154,7 +158,7 @@ public class AdminMenu {
         if (student == null) return;
         
         CourseService.enrolStudent(course, student);
-        System.out.println("Enrolled " + student.getName() + " in " + course.getCourseCode());
+        System.out.println( student.getName() + " is Enrolled  in " + course.getCourseName());
         waitForUser();
     }
 
@@ -288,7 +292,7 @@ public class AdminMenu {
         waitForUser();
     }
 
-    // Prompts the admin to select a student from the list and returns the selected student.
+    // Prompts the admin to select a student from the global list and returns the selected student.
     protected Student selectStudent() {
         if (studentsMap.isEmpty()) {
             System.out.println("No students available.");
