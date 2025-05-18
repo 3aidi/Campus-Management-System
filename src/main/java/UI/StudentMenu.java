@@ -33,7 +33,7 @@ public class StudentMenu extends AdminMenu {
             int choice = InputHandler.getIntInputAsInt("Enter your choice: ");
 
             switch (choice) {
-                case 1 -> viewAvailableCourses();
+                case 1 -> viewEnrolledCourses();
                 case 2 -> getCourseDetails();
                 case 3 -> submitAssignment();
                 case 4 -> viewCourseAssignments();
@@ -58,7 +58,7 @@ public class StudentMenu extends AdminMenu {
     /**
      * Displays a list of courses the student is enrolled in.
      */
-    protected void viewAvailableCourses() {
+    protected void viewEnrolledCourses() {
         System.out.println(BORDER);
         System.out.println("  ENROLLED COURSES");
         System.out.println(BORDER);

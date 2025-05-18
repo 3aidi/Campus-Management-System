@@ -13,12 +13,12 @@ import java.util.Scanner;
 import java.util.List;
 
 public class AdminMenu {
-    private static final String BORDER = "=".repeat(50);
+    protected static final String BORDER = "=".repeat(50);
     private static final String MENU_BORDER = "=".repeat(30);
     
     private static Map<String, Student> studentsMap = new HashMap<>();
     private static Map<String, Instructor> instructorsMap = new HashMap<>(); 
-    private static Map<String, User> UsersMaps = new HashMap<>(); 
+    private static Map<String, User> usersMap = new HashMap<>(); 
     private static ArrayList<Course> courses = new ArrayList<>(); 
     private static ArrayList<Room> rooms = new ArrayList<>(); 
 
@@ -100,15 +100,15 @@ public class AdminMenu {
    // Creates a new student account by gathering input and adding the student to the system.
     private void createStudentAccount() {
         System.out.println("\nCreate Student Account");
-        String id = InputHandler.getUniqueIdInput("Enter student ID: ", UsersMaps);
+        String id = InputHandler.getUniqueIdInput("Enter student ID: ", usersMap);
         String name = InputHandler.getNameInput("Enter student name: ");
         int level = InputHandler.getStudentLevel("Enter student level (1-7): ");
-        String email = InputHandler.getUniqueEmailInput("Enter student email: ", UsersMaps);
+        String email = InputHandler.getUniqueEmailInput("Enter student email: ", usersMap);
         String password = InputHandler.getStringInput("Enter password : ");
         
         Student student = new Student(id, name, email, password, level);
         studentsMap.put(email, student);
-        UsersMaps.put(email, student);
+        usersMap.put(email, student);
         System.out.println("Student account created successfully!");
         waitForUser();
     }
@@ -116,14 +116,14 @@ public class AdminMenu {
     // Creates a new instructor account by gathering input and adding the instructor to the system.
     private void createInstructorAccount() {
         System.out.println("\nCreate Instructor Account");
-        String id = InputHandler.getUniqueIdInput("Enter instructor ID: ", UsersMaps);
+        String id = InputHandler.getUniqueIdInput("Enter instructor ID: ", usersMap);
         String name = InputHandler.getNameInput("Enter instructor name: ");
-        String email = InputHandler.getUniqueEmailInput("Enter instructor email: ", UsersMaps);
+        String email = InputHandler.getUniqueEmailInput("Enter instructor email: ", usersMap);
         String password = InputHandler.getStringInput("Enter password : ");
   
         Instructor instructor = new Instructor(id, name, email, password);
         instructorsMap.put(email, instructor);
-        UsersMaps.put(email, instructor);
+        usersMap.put(email, instructor);
         System.out.println("Instructor account created successfully!");
         waitForUser();
     }
@@ -585,11 +585,11 @@ public class AdminMenu {
     }
 
     public static Map<String, User> getUsersMaps() {
-        return UsersMaps;
+        return usersMap;
     }
 
     public static void setUsersMaps(Map<String, User> newUsersMaps) {
-        UsersMaps = newUsersMaps;
+        usersMap = newUsersMaps;
     }
 
     public static ArrayList<Room> getRooms() {
