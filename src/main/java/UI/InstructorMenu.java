@@ -9,6 +9,8 @@ import services.NotificationService;
 import utils.InputHandler;
 
 public class InstructorMenu extends AdminMenu {
+
+    private static final String BORDER = "=".repeat(50);
     private Instructor inst;
 
     // Method to start the instructor menu and handle user choices
@@ -17,10 +19,9 @@ public class InstructorMenu extends AdminMenu {
         this.inst = inst; // Assign the passed instructor
 
         while (true) {
-            String border = "=".repeat(20);
-            System.out.println(border);
-            System.out.printf("  WELCOME %s", inst.getName());
-            System.out.println(border);
+            System.out.println(BORDER);
+            System.out.printf("  WELCOME %s%n", inst.getName().toUpperCase());
+            System.out.println(BORDER);
 
             // Display menu options
             System.out.println("1. Enroll Student in Your Course");
@@ -69,118 +70,198 @@ public class InstructorMenu extends AdminMenu {
     @Override
     protected void enrollStudent() {
         Course course = selectCourse(inst);
-        if( course != null ) {
-            Student student = selectStudent();
-            CourseService.enrolStudent(course, student);
+        if( course == null ) return; 
+        
+         Student student = selectStudent();
+         if( student == null ) return; 
 
-            System.out.println("Enrolled " + student.getName() + " in " + course.getCourseCode());
-            waitForUser();     
-        }      
+         CourseService.enrolStudent(course, student);           
     }
 
     @Override
     protected void dropStudent() {
         Course course = selectCourse(inst);
+        if( course == null ) return; 
+
         Student student = selectStudent(course);
+        if( student == null ) return; 
+
         CourseService.dropStudent(course, student);
         
-        System.out.println("Dropped " + student.getName() + " from " + course.getCourseCode());
+    }
+
+    private void createAssignment() {
+        System.out.println(BORDER);
+        System.out.println("  CREATE NEW ASSIGNMENT");
+        System.out.println(BORDER);
+        
+        Course course = selectCourse(inst);
+        if( course == null ) return; 
+
+        String title = InputHandler.getNameInput("Set the Assignment title : ");
+        String desc = InputHandler.getStringInput("Set the Assignment description: ");
+        LocalDate deadline = InputHandler.getDateInput("Set the Assignment deadline (YYYY-MM-DD) : ");
+        CourseService.createAssignmentForCourse(course, title, desc, deadline);   
+        System.out.println(BORDER);
+        System.out.println("  Assignment created successfully.");
+        System.out.println(BORDER);
+        waitForUser();
+    }
+
+    private void viewStudentsAssignments() {
+        System.out.println(BORDER);
+        System.out.println("  VIEW ASSIGNMENT SUBMISSIONS");
+        System.out.println(BORDER);
+        
+        Course course = selectCourse(inst); 
+        if( course == null ) return; 
+
+        CourseService.viewAllAssignmentsSubmittedByStudents(course);
+        System.out.println(BORDER);
+        waitForUser();
+    }
+
+    private void gradeStudent() {
+        System.out.println(BORDER);
+        System.out.println("  ASSIGN STUDENT GPA");
+        System.out.println(BORDER);
+        
+        Course course = selectCourse(inst);
+        if( course == null ) return; 
+
+        Student student = selectStudent(course);
+        if( student == null ) return; 
+
+        String gpa = InputHandler.getGpaInput("Set the GPA (0.0 - 4.0): ");
+        student.setGPA( Double.parseDouble(gpa) );
+        System.out.println(BORDER);
+        System.out.printf("  %s's GPA is set to: %.2f%n", student.getName(), student.getGPA());
+        System.out.println(BORDER);
+        waitForUser();
+    }
+
+    private void getCoursesDetails() {
+        System.out.println(BORDER);
+        System.out.println("  COURSE DETAILS");
+        System.out.println(BORDER);
+        
+        if( inst.getTeachingCourses().isEmpty() ) {
+            System.out.println("  No courses are currently assigned to this instructor.");
+            System.out.println(BORDER);
+            waitForUser();
+            return;
+        }
+
+        for (Course course : inst.getTeachingCourses()) {
+            System.out.println(course);
+        }
+        System.out.println(BORDER);
         waitForUser();
     }
 
     @Override
     protected void sendNotificationToStudentOnThePlatform() {
+        System.out.println(BORDER);
+        System.out.println("  SEND NOTIFICATION TO STUDENT");
+        System.out.println(BORDER);
+        
         Course course = selectCourse(inst);
+        if( course == null ) return; 
+
         Student student = selectStudent(course);
+        if( student == null ) return; 
+
         String message = InputHandler.getStringInput("Enter notification message: ");
         NotificationService.notify(student, message);
         
-        System.out.println("Notification sent to " + student.getName());
+        System.out.println(BORDER);
+        System.out.printf("  Notification sent to %s%n", student.getName());
+        System.out.println(BORDER);
         waitForUser();
     }
 
     @Override
-    protected void sendNotificationToCourseStudentsOnThePlatform() {
+    protected void sendNotificationToCourseStudentsOnThePlatform() {    
+        System.out.println(BORDER);
+        System.out.println("  SEND NOTIFICATION TO COURSE");
+        System.out.println(BORDER);
+        
         Course course = selectCourse(inst);
+        if( course == null ) return; 
+
         String message = InputHandler.getStringInput("Enter announcement message: ");
         NotificationService.notifyCourseStudents(course, message);
-        System.out.println("Notification sent to all students in " + course.getCourseCode());
+        System.out.println(BORDER);
+        System.out.printf("  Notification sent to all students in %s%n", course.getCourseCode());
+        System.out.println(BORDER);
         waitForUser();
     }
 
-    
     protected void sendEmailToStudent() {
+        System.out.println(BORDER);
+        System.out.println("  SEND EMAIL TO STUDENT");
+        System.out.println(BORDER);
+        
         Course course = selectCourse(inst);
+        if( course == null ) return; 
+
         Student student = selectStudent(course);
+        if( student == null ) return; 
+
         String subject = InputHandler.getStringInput("Enter email subject: ");
         String message = InputHandler.getStringInput("Enter email message: ");
         NotificationService.sendEmail(student, subject, message);
-        System.out.println("Email sent to " + student.getName());
+        System.out.println(BORDER);
+        System.out.printf("  Email sent to %s%n", student.getName());
+        System.out.println(BORDER);
         waitForUser();
     }
     
-    // Sends an Email message to a selected students course.
     @Override
     protected void sendEmailToCourseStudents() {
+        System.out.println(BORDER);
+        System.out.println("  SEND EMAIL TO COURSE");
+        System.out.println(BORDER);
+        
         Course course = selectCourse(inst);
+        if( course == null ) return; 
+
         String subject = InputHandler.getStringInput("Enter email subject: ");
         String message = InputHandler.getStringInput("Enter email message: ");
         NotificationService.sendEmailToCourseStudents(course, subject, message);
-        System.out.println("Email sent to all students in " + course.getCourseCode());
+        System.out.println(BORDER);
+        System.out.printf("  Email sent to all students in %s%n", course.getCourseCode());
+        System.out.println(BORDER);
         waitForUser();
     }
     
-
-    private void createAssignment() {
-        Course course = selectCourse(inst);
-        String title = InputHandler.getNameInput("Set the Assignment title: ");
-        String desc = InputHandler.getStringInput("Set the Assignment description: ");
-        LocalDate deadline = InputHandler.getDateInput("Set the Assignment deadline: ");
-        CourseService.createAssignmentForCourse(course, title, desc, deadline);
-        
-        System.out.println("Assignment created successfully.");
-        waitForUser();
-    }
-
-    private void gradeStudent() {
-        Course course = selectCourse(inst);
-        Student student = selectStudent(course);
-        String gpa = InputHandler.getGpaInput("Set the GPA: ");
-        student.setGPA( Double.parseDouble(gpa) );
-
-        System.out.println(student.getName() + " GPA is set to: " + student.getGPA());
-        waitForUser();
-    }
-
-    private void getCoursesDetails() {
-        for (Course course : inst.getTeachingCourses()) {
-            System.out.println(course);
-        }
-        waitForUser();
-    }
-
-    private void viewStudentsAssignments() {
-        Course course = selectCourse(inst); 
-        CourseService.viewAllAssignmentsSubmittedByStudents(course);
-        waitForUser();
-    }
-    
-    // Prompts the instructor  to select a course that a specific he is teaching and returns the selected course.
-    private  Course selectCourse(Instructor inst) {
+    private Course selectCourse(Instructor inst) {
         if (inst.getTeachingCourses().isEmpty()) {
-            System.out.println("No courses are currently assigned to this instructor.");
-            return null ;
+            System.out.println(BORDER);
+            System.out.println("  No courses are currently assigned to this instructor.");
+            System.out.println(BORDER);
+            return null;
         }
-        int choice = -1;
-        while (choice < 1 || choice > inst.getTeachingCourses().size()) {
-            System.out.println("Select one of your assigned courses:");
-            for (int i = 0; i < inst.getTeachingCourses().size(); i++) {
-                System.out.println((i + 1) + ". " + inst.getTeachingCourses().get(i).getCourseCode());
+        int choice;
+        do {
+            System.out.println(BORDER);
+            System.out.println("  SELECT COURSE");
+            System.out.println(BORDER);
+            System.out.println("0. Go back to menu");
+            int index = 1;
+            for (Course course : inst.getTeachingCourses()) {
+                System.out.println(index++ + ". " + course.getCourseCode());
             }
             choice = InputHandler.getIntInputAsInt("Enter choice: ");
-            if (choice < 1 || choice > inst.getTeachingCourses().size()) {
-                System.out.println("Invalid selection. Please try again.");
+            if (choice < 0 || choice > inst.getTeachingCourses().size()) {
+                System.out.println(BORDER);
+                System.out.println("  Invalid selection. Please try again.");
+                System.out.println(BORDER);
             }
+        } while (choice < 0 || choice > inst.getTeachingCourses().size());
+
+        if (choice == 0) {
+            return null;
         }
         return inst.getTeachingCourses().get(choice - 1);
     }

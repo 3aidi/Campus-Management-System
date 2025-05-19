@@ -78,7 +78,7 @@ public class Course implements Serializable {
     // Returns a string representation of the course with its details
     @Override
     public String toString() {
-        String border = "=".repeat(50);
+        String border = "=".repeat(100);
         System.out.println(border);
         System.out.printf("%-10s | %-20s | %-25s | %-15s%n",
             "Code", "Name", "Instructor", "Students");

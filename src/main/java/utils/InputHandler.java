@@ -4,6 +4,8 @@ import entities.people.User;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.ArrayList;
+import entities.Course;
 
 public  class InputHandler {
     
@@ -127,6 +129,15 @@ public  class InputHandler {
         while (true) {
             String input = getStringInput(prompt);
             if (InputValidator.isValidURL(input)) {
+                return input;
+            }
+        }
+    }
+
+    public static String getUniqueCourseCodeInput(String prompt, ArrayList<Course> courses) {
+        while (true) {
+            String input = getStringInput(prompt);
+            if (InputValidator.isValidCourseCode(input, courses)) {
                 return input;
             }
         }

@@ -51,7 +51,7 @@ public class Main {
 
             switch (choice) {
                 case 1: {
-                    String email = InputHandler.getEmailInput("Email: ");
+                    String email = InputHandler.getEmailInput("Email: ").trim().toLowerCase();
                     String password = InputHandler.getStringInput("Password: ");
 
                     // ------------------ Student Login ------------------

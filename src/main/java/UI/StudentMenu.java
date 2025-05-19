@@ -17,30 +17,28 @@ public class StudentMenu extends AdminMenu {
 
         while (true) {
             System.out.println(MENU_BORDER);
-            System.out.printf("  WELCOME %s%n", student.getName());
+            System.out.printf("  WELCOME %s%n", student.getName().toUpperCase());
             System.out.println(MENU_BORDER);
             
-            System.out.println("1.  View Enrolled Courses");
-            System.out.println("2.  View Course Details");
-            System.out.println("3.  Submit Assignment Solution");
-            System.out.println("4.  View Course Assignments");
-            System.out.println("5.  View Current GPA");
-            System.out.printf("6.  View Messages (%d unread)%n", student.getMessages().size());
-            System.out.println("7.  View Profile Information");
-            System.out.println("8.  Log Out");
+            System.out.println("1.  View Enrolled Courses");     
+            System.out.println("2.  Submit Assignment Solution");
+            System.out.println("3.  View Course Assignments");
+            System.out.println("4.  View Current GPA");
+            System.out.printf("5.  View Messages (%d unread)%n", student.getMessages().size());
+            System.out.println("6.  View Profile Information");
+            System.out.println("7.  Log Out");  
             System.out.println(MENU_BORDER);
 
             int choice = InputHandler.getIntInputAsInt("Enter your choice: ");
 
             switch (choice) {
                 case 1 -> viewEnrolledCourses();
-                case 2 -> getCourseDetails();
-                case 3 -> submitAssignment();
-                case 4 -> viewCourseAssignments();
-                case 5 -> viewGpa();
-                case 6 -> student.readMessages();
-                case 7 -> student.viewProfile();
-                case 8 -> {
+                case 2 -> submitAssignment();
+                case 3 -> viewCourseAssignments();
+                case 4 -> viewGpa();
+                case 5 -> student.readMessages();
+                case 6 -> student.viewProfile();
+                case 7 -> {
                     System.out.println(BORDER);
                     System.out.println("LOGGING OUT");
                     System.out.println(BORDER);
@@ -66,22 +64,7 @@ public class StudentMenu extends AdminMenu {
         System.out.println(BORDER);
         waitForUser();
     }
-
-    /**
-     * Displays detailed information about a selected course.
-     */
-    protected void getCourseDetails() {
-        Course course = selectCourse(student);
-        if (course != null) {
-            System.out.println(BORDER);
-            System.out.println("  COURSE DETAILS");
-            System.out.println(BORDER);
-            System.out.println(course.toString());
-            System.out.println(BORDER);
-        }
-        waitForUser();
-    }
-
+   
     /**
      * Handles the submission of an assignment solution.
      */
@@ -91,19 +74,14 @@ public class StudentMenu extends AdminMenu {
         System.out.println(BORDER);
         
         Course course = selectCourse(student);
-        if (course == null) {
-            System.out.println(BORDER);
-            return;
-        }
+        if( course == null ) return; 
 
         Assignment assignment = selectAssignment(course);
-        if (assignment == null) {
-            System.out.println(BORDER);
-            return;
-        }
+        if( assignment == null ) return; 
 
         if (assignment.isOverdue()) {
-            System.out.println("Error: This assignment is overdue. Submission is no longer possible.");
+            System.out.println(BORDER);
+            System.out.println("  Error: This assignment is overdue. Submission is no longer possible.");
             System.out.println(BORDER);
             waitForUser();
             return;
@@ -111,7 +89,8 @@ public class StudentMenu extends AdminMenu {
 
         String urlSubmission = InputHandler.getURLInput("Enter the assignment file URL: ");
         CourseService.submitAssignment(course, student, assignment, urlSubmission);
-        System.out.println("Success: Assignment has been successfully submitted.");
+        System.out.println(BORDER);
+        System.out.println("  Success: Assignment has been successfully submitted.");
         System.out.println(BORDER);
         waitForUser();
     }
@@ -122,6 +101,8 @@ public class StudentMenu extends AdminMenu {
     private void viewCourseAssignments() {
         Course course = selectCourse(student);
         if (course == null) {
+            System.out.println(BORDER);
+            System.out.println("  Error: No course selected.");
             System.out.println(BORDER);
             return;
         }
@@ -151,7 +132,7 @@ public class StudentMenu extends AdminMenu {
     private Course selectCourse(Student student) {
         if (student.getEnrolledCourses().isEmpty()) {
             System.out.println(BORDER);
-            System.out.println("Error: You are not currently enrolled in any courses.");
+            System.out.println("  Error: You are not currently enrolled in any courses.");
             System.out.println(BORDER);
             return null;
         }
@@ -162,20 +143,29 @@ public class StudentMenu extends AdminMenu {
         System.out.printf("You are enrolled in %d courses:%n", student.getEnrolledCourses().size());
         System.out.println(BORDER);
         
-        int choice = -1;
-        while (choice < 1 || choice > student.getEnrolledCourses().size()) {
-            for (int i = 0; i < student.getEnrolledCourses().size(); i++) {
-                Course course = student.getEnrolledCourses().get(i);
-                System.out.printf("%d. %s - %s%n", 
-                    i + 1, 
-                    course.getCourseCode(), 
+        int choice;
+        do {
+            System.out.println("0. Go back to menu");
+            int index = 1;
+            for (Course course : student.getEnrolledCourses()) {
+                System.out.printf("%d. %s - %s%n",
+                    index++,
+                    course.getCourseCode(),
                     course.getCourseName());
             }
             System.out.println(BORDER);
             choice = InputHandler.getIntInputAsInt("Enter your choice: ");
-            if (choice < 1 || choice > student.getEnrolledCourses().size()) {
-                System.out.println("Error: Invalid selection. Please try again.");
+
+            if (choice < 0 || choice > student.getEnrolledCourses().size()) {
+                System.out.println(BORDER);
+                System.out.println("  Error: Invalid selection. Please try again.");
+                System.out.println(BORDER);
             }
+            
+        } while (choice < 0 || choice > student.getEnrolledCourses().size());
+
+        if (choice == 0) {
+            return null;
         }
         return student.getEnrolledCourses().get(choice - 1);
     }
@@ -185,7 +175,7 @@ public class StudentMenu extends AdminMenu {
     private Assignment selectAssignment(Course course) {
         if (course.getAssignments().isEmpty()) {
             System.out.println(BORDER);
-            System.out.println("Error: No assignments are available for this course.");
+            System.out.println("  Error: No assignments are available for this course.");
             System.out.println(BORDER);
             return null;
         }
@@ -196,20 +186,27 @@ public class StudentMenu extends AdminMenu {
         System.out.printf("Available assignments for %s:%n", course.getCourseCode());
         System.out.println(BORDER);
         
-        int choice = -1;
-        while (choice < 1 || choice > course.getAssignments().size()) {
-            for (int i = 0; i < course.getAssignments().size(); i++) {
-                Assignment assignment = course.getAssignments().get(i);
-                System.out.printf("%d. %s%n", i + 1, assignment.getTitle());
+        int choice;
+        do {
+            System.out.println("0. Go back to menu");
+            int index = 1;
+            for (Assignment assignment : course.getAssignments()) {
+                System.out.printf("%d. %s%n", index++, assignment.getTitle());
                 System.out.printf("   Description: %s%n", assignment.getDescription());
                 System.out.printf("   Deadline: %s%n", assignment.getDeadline());
                 System.out.printf("   Status: %s%n", assignment.isOverdue() ? "Overdue" : "Active");
                 System.out.println(BORDER);
             }
             choice = InputHandler.getIntInputAsInt("Enter your choice: ");
-            if (choice < 1 || choice > course.getAssignments().size()) {
-                System.out.println("Error: Invalid choice. Please try again.");
+            if (choice < 0 || choice > course.getAssignments().size()) {
+                System.out.println(BORDER);
+                System.out.println("  Error: Invalid choice. Please try again.");
+                System.out.println(BORDER);
             }
+        } while (choice < 0 || choice > course.getAssignments().size());
+
+        if (choice == 0) {
+            return null;
         }
         return course.getAssignments().get(choice - 1);
     }

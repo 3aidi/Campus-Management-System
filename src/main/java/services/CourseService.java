@@ -9,7 +9,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public final class CourseService {
-    private static final String BORDER = "=".repeat(50);
+    private static final String BORDER = "=".repeat(80);
+    private static final String BORDER_2 = "=".repeat(30);              
+
 
     // Enroll a student in a course
     public static void enrolStudent(Course c, Student s) {
@@ -153,33 +155,31 @@ public final class CourseService {
 
     // Submit an assignment by a student
     public static void submitAssignment(Course course, Student student, Assignment assignment, String urlSubmission) {
-        if (!course.getStudents().contains(student)) {
-            System.out.println("\nError: Student is not enrolled in this course.");
+        if (student.getSubmittedAssignments().containsKey(assignment)) {
+            System.out.println("\nError: You have already submitted this assignment.");
             return;
         }
 
-        AssignmentSubmission s = new AssignmentSubmission(assignment, urlSubmission);
-        student.getSubmittedAssignments().add(s);
-
+        AssignmentSubmission submission = new AssignmentSubmission(urlSubmission);
+        student.getSubmittedAssignments().put(assignment, submission);
         System.out.println("\nSuccess: Assignment submitted successfully");
-        System.out.println("Student: " + student.getName());
-        System.out.println("Course: " + course.getCourseCode());
-        System.out.println("Assignment: " + assignment.getTitle());
     }
 
     // View all assignment submissions for a course
     public static void viewAllAssignmentsSubmittedByStudents(Course course) {
-        if (course == null) {
-            System.out.println("\nError: Invalid course.");
+        System.out.println(BORDER_2);
+        System.out.println("ASSIGNMENT SUBMISSIONS: " + course.getCourseName());
+        System.out.println(BORDER_2);
+
+        // Check if course has no students
+        if (course.getStudents().isEmpty()) {
+            System.out.println("No students enrolled in this course.");
             return;
         }
 
-        System.out.println(BORDER);
-        System.out.println("ASSIGNMENT SUBMISSIONS: " + course.getCourseName());
-        System.out.println(BORDER);
-
-        if (course.getStudents().isEmpty()) {
-            System.out.println("No students enrolled in the course.");
+        // Check if course has no assignments
+        if (course.getAssignments().isEmpty()) {
+            System.out.println("No assignments available for this course.");
             return;
         }
 
@@ -187,18 +187,23 @@ public final class CourseService {
             System.out.println("\nStudent: " + student.getName() + " (" + student.getId() + ")");
             System.out.println(BORDER);
 
-            if (student.getSubmittedAssignments().isEmpty()) {
-                System.out.println("No assignments submitted.");
-            } else {
-                System.out.printf("%-30s | %-40s | %-20s%n",
-                    "Assignment", "Submission URL", "Submission Date");
-                System.out.println(BORDER);
+            System.out.printf("%-30s | %-65s | %-20s%n",
+                "Assignment", "Submission URL", "Submission Date");
+            System.out.println(BORDER);
 
-                for (AssignmentSubmission submission : student.getSubmittedAssignments()) {
+            // Show all assignments for this course
+            for (Assignment assignment : course.getAssignments()) {
+                AssignmentSubmission submission = student.getSubmissionForAssignment(assignment);
+                if (submission != null) {
                     System.out.printf("%-30s | %-40s | %-20s%n",
-                        submission.getAssignment().getTitle(),
+                        assignment.getTitle(),
                         submission.getUrl(),
                         submission.getSubmissionTime());
+                } else {
+                    System.out.printf("%-30s | %-40s | %-20s%n",
+                        assignment.getTitle(),
+                        "Not Submitted",
+                        "N/A");
                 }
             }
             System.out.println(BORDER);

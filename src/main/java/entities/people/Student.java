@@ -1,10 +1,12 @@
 package entities.people;
 
+import entities.Assignment;
 import entities.AssignmentSubmission;
 import entities.Course;
 import utils.Notifiable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -20,8 +22,8 @@ public class Student extends Person implements Notifiable {
     // List of messages the student received
     private final ArrayList<String> messages;
 
-    // List of assignments submitted by the student
-    private final ArrayList<AssignmentSubmission> submittedAssignments;
+    // Map of assignments to their submissions
+    private final HashMap<Assignment, AssignmentSubmission> submittedAssignments;
 
     // Student's GPA value
     private double GPA;
@@ -34,7 +36,7 @@ public class Student extends Person implements Notifiable {
         super(id, name, email, password);
         this.level = level;
         this.enrolledCourses = new ArrayList<>();
-        this.submittedAssignments = new ArrayList<>();
+        this.submittedAssignments = new HashMap<>();
         this.messages = new ArrayList<>();
         this.GPA = 0.0;
     }
@@ -57,8 +59,16 @@ public class Student extends Person implements Notifiable {
         return level;
     }
 
-    public List<AssignmentSubmission> getSubmittedAssignments() {
+    public HashMap<Assignment, AssignmentSubmission> getSubmittedAssignments() {
         return submittedAssignments;
+    }
+
+    public AssignmentSubmission getSubmissionForAssignment(Assignment assignment) {
+        return submittedAssignments.get(assignment);
+    }
+
+    public boolean hasSubmittedAssignment(Assignment assignment) {
+        return submittedAssignments.containsKey(assignment);
     }
 
     

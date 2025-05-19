@@ -1,9 +1,11 @@
 package utils;
 
 import entities.people.*;
+import entities.Course;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
+import java.util.ArrayList;
 
 public  class InputValidator {
 
@@ -90,7 +92,7 @@ public  class InputValidator {
                 return false;
             }
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input: Please enter a valid numeric GPA (e.g., 3.5).");
+            System.out.println("Invalid input: Please enter a valid numeric GPA .");
             return false;
         }
     } 
@@ -165,5 +167,19 @@ public  class InputValidator {
         return true;
     }
 
-
+    // Validates course code format and uniqueness
+    public static boolean isValidCourseCode(String code, ArrayList<Course> courses) {
+        if (code == null || !code.matches("^[A-Z]{2,4}\\d{3}$")) {
+            System.out.println("Error: Invalid course code format. Must be 2-4 letters followed by 3 digits (e.g., CS101, MATH201)");
+            return false;
+        }
+        
+        for (Course course : courses) {
+            if (course.getCourseCode().equalsIgnoreCase(code)) {
+                System.out.println("Error: A course with code " + code + " already exists.");
+                return false;
+            }
+        }
+        return true;
+    }
 }
