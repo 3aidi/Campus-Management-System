@@ -162,7 +162,6 @@ public class AdminMenu {
         if (student == null) return;
         
         CourseService.enrolStudent(course, student);
-        System.out.println(student.getName() + " has been successfully enrolled in " + course.getCourseName());
         waitForUser();
     }
 
@@ -175,7 +174,6 @@ public class AdminMenu {
         if (student == null) return;
         
         CourseService.dropStudent(course, student);
-        System.out.println(student.getName() + " has been successfully removed from " + course.getCourseName());
         waitForUser();
     }
 
@@ -188,7 +186,6 @@ public class AdminMenu {
         if (instructor == null) return;
         
         CourseService.assignInstructor(course, instructor);
-        System.out.println("Assigned " + instructor.getName() + " to " + course.getCourseName());
         waitForUser();
     }
 
@@ -197,14 +194,7 @@ public class AdminMenu {
         Course course = selectCourse();
         if (course == null) return;
         
-        if (course.getInstructor() == null) {
-            System.out.println("No instructor assigned to this course.");
-            waitForUser();
-            return;
-        }
-        
         CourseService.removeInstructor(course);
-        System.out.println("Instructor " + course.getInstructor().getName() + " removed from " + course.getCourseName());
         waitForUser();
     }
 

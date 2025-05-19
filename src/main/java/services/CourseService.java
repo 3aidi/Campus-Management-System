@@ -13,16 +13,27 @@ public final class CourseService {
 
     // Enroll a student in a course
     public static void enrolStudent(Course c, Student s) {
+
         if (!c.getStudents().contains(s) && !s.getEnrolledCourses().contains(c)) {
             c.getStudents().add(s);
             s.getEnrolledCourses().add(c);
+            System.out.println(s.getName() + " has been successfully enrolled in " + c.getCourseName());
+        }
+        else {
+            System.out.println("Error: Student is already enrolled in this course.");
         }
     }
 
     // Remove a student from a course
     public static void dropStudent(Course c, Student s) {
-        c.getStudents().remove(s);
-        s.getEnrolledCourses().remove(c);
+        if (c.getStudents().contains(s) && s.getEnrolledCourses().contains(c)) {
+            c.getStudents().remove(s);
+            s.getEnrolledCourses().remove(c);
+            System.out.println(s.getName() + " has been successfully dropped from " + c.getCourseName());
+        }
+        else {
+            System.out.println("Error: Student is not enrolled in this course.");
+        }
     }
 
     // Print all enrolled students for a specific course
@@ -53,6 +64,10 @@ public final class CourseService {
         if (!i.getTeachingCourses().contains(c)) {
             c.setInstructor(i);
             i.getTeachingCourses().add(c);
+            System.out.println(i.getName() + " has been successfully assigned to " + c.getCourseName());
+        }
+        else {
+            System.out.println("Error: Instructor is already teaching this course.");
         }
     }
 
@@ -61,6 +76,10 @@ public final class CourseService {
         if (c.getInstructor().getTeachingCourses().contains(c)) {
             c.setInstructor(null);
             c.getInstructor().getTeachingCourses().remove(c);
+            System.out.println(c.getInstructor().getName() + " has been successfully removed from " + c.getCourseName());
+        }
+        else {
+            System.out.println("Error: Instructor is not teaching this course.");
         }
     }
 
@@ -75,7 +94,7 @@ public final class CourseService {
         for (Assignment a : course.getAssignments()) {
             if (a.getTitle().equalsIgnoreCase(title)) {
                 System.out.println("\nError: Assignment with title \"" + title + "\" already exists in " + course.getCourseCode());
-                return;
+                return; 
             }
         }
 
