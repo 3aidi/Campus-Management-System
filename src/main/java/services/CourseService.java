@@ -10,8 +10,9 @@ import java.util.ArrayList;
 
 public final class CourseService {
     private static final String BORDER = "=".repeat(80);
-    private static final String BORDER_2 = "=".repeat(30);              
-
+    private static final String BORDER_2 = "=".repeat(30); 
+    
+    private CourseService () {}
 
     // Enroll a student in a course
     public static void enrolStudent(Course c, Student s) {

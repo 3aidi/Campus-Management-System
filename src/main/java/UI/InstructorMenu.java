@@ -235,6 +235,7 @@ public class InstructorMenu extends AdminMenu {
         waitForUser();
     }
     
+    
     private Course selectCourse(Instructor inst) {
         if (inst.getTeachingCourses().isEmpty()) {
             System.out.println(BORDER);
