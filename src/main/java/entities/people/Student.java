@@ -126,7 +126,9 @@ public class Student extends Person implements Notifiable {
             System.out.println("No messages are currently available.");
         } else {
             System.out.println("Messages for " + getName() + ":");
-            messages.forEach(System.out::println);
+            for (String message : messages) {
+                System.out.println(message);
+            }
         }
     }
 

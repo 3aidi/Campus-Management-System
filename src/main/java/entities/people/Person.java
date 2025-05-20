@@ -4,6 +4,7 @@ package entities.people;
  * The Person class is an abstract base class representing a generic person in the system.
  * It contains common attributes and behaviors shared among all people such as Students and Instructors.
  */
+
 public abstract class Person extends User {
 
     // Unique identifier for the person (e.g., student ID or instructor ID)

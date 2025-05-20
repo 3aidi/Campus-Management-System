@@ -11,6 +11,7 @@ import java.util.List;
  * assign grades, create assignments, and receive notifications.
  */
 public class Instructor extends Person implements Notifiable {
+    
     private static final String BORDER = "=".repeat(50);
 
     // List of courses this instructor is currently teaching
@@ -72,19 +73,13 @@ public class Instructor extends Person implements Notifiable {
      */
     @Override
     public void readMessages() {
-        System.out.println(BORDER);
-        System.out.println("  MESSAGES");
-        System.out.println(BORDER);
-        
         if (messages.isEmpty()) {
-            System.out.println("No messages available.");
+            System.out.println("No messages are currently available.");
         } else {
-            System.out.printf("Messages for %s:%n", getName());
-            System.out.println(BORDER);
-            for (int i = 0; i < messages.size(); i++) {
-                System.out.printf("%d. %s%n", i + 1, messages.get(i));
+            System.out.println("Messages for " + getName() + ":");
+            for (String message : messages) {
+                System.out.println(message);
             }
         }
-        System.out.println(BORDER);
     }
 }

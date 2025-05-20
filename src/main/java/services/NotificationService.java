@@ -12,7 +12,7 @@ import utils.Notifiable;
 public class NotificationService {
 
     private NotificationService() {}
-    
+
     private static final String BORDER = "=".repeat(50);
     private static final String EMAIL_FROM = "elaidimoney@gmail.com";
     private static final String EMAIL_PASSWORD = "tlkq arod dfzf wuhl"; // app-specific password
