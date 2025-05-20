@@ -2,10 +2,10 @@ package services;
 
 import entities.campus.Room;
 
-public class Scheduler {
+public final class Scheduler {
 
     private Scheduler() {}
-    
+
     private static final String BORDER = "=".repeat(50);
 
     // Checks if the room is available for the given time slot

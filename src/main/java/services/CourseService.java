@@ -9,10 +9,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public final class CourseService {
+    
     private static final String BORDER = "=".repeat(80);
     private static final String BORDER_2 = "=".repeat(30); 
     
-    private CourseService () {}
+    private CourseService (){}
 
     // Enroll a student in a course
     public static void enrolStudent(Course c, Student s) {
@@ -107,7 +108,7 @@ public final class CourseService {
         System.out.println("\nSuccess: Added assignment \"" + title + "\" to " + course.getCourseCode());
     }
 
-    // List all assignments for a course
+    // view all assignments submessions for a course
     public static void listAssignments(Course c) {
         System.out.println(BORDER);
         System.out.println("ASSIGNMENTS FOR: " + c.getCourseName());

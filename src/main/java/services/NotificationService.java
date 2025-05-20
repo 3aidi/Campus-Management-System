@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Properties;
 import utils.Notifiable;
 
-public class NotificationService {
+public final class NotificationService {
 
     private NotificationService() {}
 

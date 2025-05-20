@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.ArrayList;
 import entities.Course;
 
-public  class InputHandler {
+public final class InputHandler {
     
     private static final Scanner scanner = new Scanner(System.in);
 

@@ -7,7 +7,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Map;
 import java.util.ArrayList;
 
-public  class InputValidator {
+public final class InputValidator {
 
     private InputValidator() {}
 
@@ -22,9 +22,6 @@ public  class InputValidator {
 
     // Checks if a string contains only numbers (0-9)
     public static boolean isNumeric(String input) {
-        if (!isValidString(input)) {
-            return false;
-        }
         if (!input.matches("\\d+")) {
             System.out.println("Invalid input: The value must contain only numeric digits (0-9).");
             return false;
@@ -54,9 +51,6 @@ public  class InputValidator {
 
     // Checks if a string contains only letters and spaces TO USE FOR NAMES 
     public static boolean isLettersOnly(String input) {
-        if (!isValidString(input)) {
-            return false;
-        }
         if (!input.matches("[a-zA-Z\\s]+")) {
             System.out.println("Invalid input: The value must contain only alphabetic characters (a-z, A-Z) and spaces.");
             return false;
@@ -80,9 +74,6 @@ public  class InputValidator {
 
     // Validates if the GPA is between 0.0 and 4.0
     public static boolean isValidGpa(String input) {
-        if (!isValidString(input)) {
-            return false;
-        }
         try {
             double gpa = Double.parseDouble(input);
             if (gpa >= 0.0 && gpa <= 4.0) {
@@ -133,10 +124,6 @@ public  class InputValidator {
 
     // Validates if the time slot is in the correct format (e.g., Mon 9-10)
     public static boolean isValidTimeSlot(String timeSlot) {
-        if (timeSlot == null || timeSlot.trim().isEmpty()) {
-            System.out.println("Invalid time slot: Cannot be null or empty.");
-            return false;
-        }
 
         // Regex for format: Mon 9-10, Tue 14-16, etc.
         String pattern = "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s\\d{1,2}-\\d{1,2}$";
@@ -151,10 +138,6 @@ public  class InputValidator {
 
     // Validates if the provided URL is correct
     public static boolean isValidURL(String link) {
-        if (link == null || link.trim().isEmpty()) {
-            System.out.println("Invalid URL: Cannot be null or empty.");
-            return false;
-        }
 
         // Modified regex: http(s):// is optional now
         String urlRegex = "^(https?://)?(([\\w\\d\\-]+\\.)+[a-zA-Z]{2,})";
@@ -169,7 +152,7 @@ public  class InputValidator {
 
     // Validates course code format and uniqueness
     public static boolean isValidCourseCode(String code, ArrayList<Course> courses) {
-        if (code == null || !code.matches("^[A-Z]{2,4}\\d{3}$")) {
+        if (!code.matches("^[A-Z]{2,4}\\d{3}$")) {
             System.out.println("Error: Invalid course code format. Must be 2-4 letters followed by 3 digits (e.g., CS101, MATH201)");
             return false;
         }
