@@ -1,5 +1,12 @@
-Virtual Smart Campus Management System (VSCMS)
-============================================
+Project Name: Virtual Smart Campus Management System (VSCMS)
+Course: CSE015 – Object-Oriented Programming
+
+Developer: Mahmoud saad elaidi [224101559]
+           Khaled moayad       [224101672]
+           Rawan hosny said    [224101653]
+           Sandy Ehab Kamal    [224101659]
+
+===================================================================
 
 Introduction
 -----------

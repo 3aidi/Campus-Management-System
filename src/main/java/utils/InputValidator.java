@@ -139,8 +139,8 @@ public final class InputValidator {
     // Validates if the provided URL is correct
     public static boolean isValidURL(String link) {
 
-        // Modified regex: http(s):// is optional now
-        String urlRegex = "^(https?://)?(([\\w\\d\\-]+\\.)+[a-zA-Z]{2,})";
+        // Modified regex: http(s):// is optional now   
+        String urlRegex = "^(https?://)?(([\\w\\-]+\\.)+[a-zA-Z]{2,})";
 
         if (!link.matches(urlRegex)) {
             System.out.println("Invalid URL format.");
