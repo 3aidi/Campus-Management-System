@@ -633,6 +633,7 @@ public class AdminMenu {
         System.out.println("\nPress Enter to continue...");
         Scanner in = new Scanner(System.in);
         in.nextLine();
+        in.close();
     }
 
     // Returns the map of all students.
