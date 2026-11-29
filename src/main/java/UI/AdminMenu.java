@@ -1,6 +1,7 @@
 package UI;
 
 import utils.InputHandler;
+import utils.PasswordUtils;
 import entities.Course;
 import entities.campus.Room;
 import entities.people.*;
@@ -25,10 +26,18 @@ public class AdminMenu {
 
     private static final Map<String, String> AdminsMap = new HashMap<>();
     static {
-        AdminsMap.put("mahmoud@ksiu.com", "mahmoud");
-        AdminsMap.put("khaled@ksiu.com", "khaled");
-        AdminsMap.put("rawan@ksiu.com", "rawan");
-        AdminsMap.put("sandy@ksiu.com", "sandy");
+        // Admin accounts are read from the VSCMS_ADMINS environment variable so that no
+        // credentials live in source control. Format: "email:password,email:password".
+        // Each password is hashed on load; the map only ever holds hashes.
+        String adminsEnv = System.getenv("VSCMS_ADMINS");
+        if (adminsEnv != null && !adminsEnv.isBlank()) {
+            for (String entry : adminsEnv.split(",")) {
+                String[] parts = entry.split(":", 2);
+                if (parts.length == 2 && !parts[0].isBlank() && !parts[1].isEmpty()) {
+                    AdminsMap.put(parts[0].trim().toLowerCase(), PasswordUtils.hash(parts[1]));
+                }
+            }
+        }
     }
       
     public void start() {

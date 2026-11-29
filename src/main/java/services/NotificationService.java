@@ -14,8 +14,11 @@ public final class NotificationService {
     private NotificationService() {}
 
     private static final String BORDER = "=".repeat(50);
-    private static final String EMAIL_FROM = "elaidimoney@gmail.com";
-    private static final String EMAIL_PASSWORD = "tlkq arod dfzf wuhl"; // app-specific password
+    // Credentials are read from the environment, never committed to the repository.
+    // Set VSCMS_EMAIL_FROM (the sending Gmail address) and VSCMS_EMAIL_PASSWORD
+    // (a Gmail app password) before sending mail.
+    private static final String EMAIL_FROM = System.getenv().getOrDefault("VSCMS_EMAIL_FROM", "");
+    private static final String EMAIL_PASSWORD = System.getenv().getOrDefault("VSCMS_EMAIL_PASSWORD", "");
 
     // Notify a single recipient with a message
     public static void notify(Notifiable recipient, String message) {
@@ -82,6 +85,12 @@ public final class NotificationService {
         System.out.printf("To: %s%n", recipient.getEmail());
         System.out.printf("Subject: %s%n", subject);
         System.out.println(BORDER);
+        if (EMAIL_FROM.isEmpty() || EMAIL_PASSWORD.isEmpty()) {
+            System.out.println("✗ Email not sent: set VSCMS_EMAIL_FROM and VSCMS_EMAIL_PASSWORD first.");
+            System.out.println(BORDER);
+            return;
+        }
+
 
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");

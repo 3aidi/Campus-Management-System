@@ -1,3 +1,10 @@
-courses.dat
-instructors.dat
-students.dat
+# Build output
+target/
+*.class
+*.jar
+
+# IDE settings
+.vscode/
+
+# Runtime data files (user records and password hashes must never be committed)
+*.dat
