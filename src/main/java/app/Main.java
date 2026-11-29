@@ -6,6 +6,7 @@ import entities.people.*;
 import entities.Course;
 import entities.campus.Room; 
 import utils.InputHandler;
+import utils.PasswordUtils;
 
 import java.util.ArrayList; 
 import java.util.HashMap;
@@ -56,7 +57,7 @@ public class Main {
 
                     // ------------------ Student Login ------------------
                     if (AdminMenu.getStudentsMap().containsKey(email)) {
-                        if (AdminMenu.getStudentsMap().get(email).getPassword().equals(password)) {
+                        if (AdminMenu.getStudentsMap().get(email).verifyPassword(password)) {
                             studentMenu.start(AdminMenu.getStudentsMap().get(email));
                         } else {
                             System.out.println("Incorrect password. Try again!");
@@ -64,7 +65,7 @@ public class Main {
 
                     // ------------------ Instructor Login ------------------
                     } else if (AdminMenu.getInstructorsMap().containsKey(email)) {
-                        if (AdminMenu.getInstructorsMap().get(email).getPassword().equals(password)) {
+                        if (AdminMenu.getInstructorsMap().get(email).verifyPassword(password)) {
                             instructorMenu.start(AdminMenu.getInstructorsMap().get(email));
                         } else {
                             System.out.println("Incorrect password. Try again!");
@@ -72,7 +73,7 @@ public class Main {
 
                     // ------------------ Admin Login ------------------
                     } else if (AdminMenu.getAdminsMap().containsKey(email)) {
-                        if (AdminMenu.getAdminsMap().get(email).equals(password)) {
+                        if (PasswordUtils.verify(password, AdminMenu.getAdminsMap().get(email))) {
                             adminMenu.start();
                         } else {
                             System.out.println("Incorrect password. Try again!");
